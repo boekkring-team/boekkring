@@ -1,16 +1,16 @@
 # Who must approve what.
-# Replace ORG with your GitHub organization name and create the teams first.
+# Organization: boekkring-team (teams: owners, developers).
 #
 # Model 1 (any teammate approves): keep only the process rules below, and do NOT
 # enable "Require review from Code Owners" for the whole repo.
 # Model 2 (only chosen reviewers approve): uncomment the catch-all line and
 # enable "Require review from Code Owners" in the ruleset.
 
-# * @ORG/reviewers
+# * @boekkring-team/reviewers
 
 # Process files always need an owner's approval.
-/AGENTS.md          @ORG/owners
-/CLAUDE.md          @ORG/owners
-/CONTRIBUTING.md    @ORG/owners
-/.github/           @ORG/owners
-/_bmad/             @ORG/owners
+/AGENTS.md          @boekkring-team/owners
+/CLAUDE.md          @boekkring-team/owners
+/CONTRIBUTING.md    @boekkring-team/owners
+/.github/           @boekkring-team/owners
+/_bmad/             @boekkring-team/owners
