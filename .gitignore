@@ -1,0 +1,24 @@
+# Secrets and local env
+.env
+.env.*
+!.env.example
+
+# Personal AI tool settings
+CLAUDE.local.md
+.claude/settings.local.json
+_bmad/custom/*.user.toml
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Dependencies and builds (extend when the stack is chosen)
+node_modules/
+dist/
+build/
+coverage/
+__pycache__/
+*.pyc

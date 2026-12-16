@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  process:
+    name: Process checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Branch name follows the convention
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          if [[ ! "$BRANCH" =~ ^(story/[0-9]+-[0-9]+-[a-z0-9-]+|fix/[a-z0-9-]+|chore/[a-z0-9-]+|process/[a-z0-9-]+)$ ]]; then
+            echo "::error::Branch '$BRANCH' must look like story/2-3-short-slug, fix/..., chore/... or process/..."
+            exit 1
+          fi
+
+      - name: sprint-status.yaml is not edited by hand
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          if [[ "$BRANCH" == "chore/sprint-status-sync" ]]; then exit 0; fi
+          if git diff --name-only origin/${{ github.base_ref }}...HEAD | grep -q 'implementation-artifacts/sprint-status.yaml'; then
+            echo "::error::Do not edit sprint-status.yaml in a feature PR. Set Status: in your story file; the sync workflow updates it after merge."
+            exit 1
+          fi
+
+      - name: Story PR updates its own story file, with kickoff signed off
+        env:
+          BRANCH: ${{ github.head_ref }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          if [[ "$BRANCH" != story/* ]]; then exit 0; fi
+          key="${BRANCH#story/}"
+          file="_bmad-output/implementation-artifacts/$key.md"
+          changed=$(git diff --name-only origin/${{ github.base_ref }}...HEAD | grep -E 'implementation-artifacts/[0-9]+-[0-9]+-.*\.md$' || true)
+          if [[ -z "$changed" ]]; then
+            echo "::error::A story PR must update its story file ($file)."
+            exit 1
+          fi
+          others=$(echo "$changed" | grep -v "/$key.md$" || true)
+          if [[ -n "$others" ]]; then
+            echo "::error::This PR also changes other story files: $others"
+            exit 1
+          fi
+          if ! grep -qiE '^- \[x\] Understanding confirmed by PO/TL: @[A-Za-z0-9-]+' "$file"; then
+            echo "::error::Kickoff not signed off. The PO/TL confirms in the issue; record it as '- [x] Understanding confirmed by PO/TL: @login, date, link' in $file (see docs/team/story-kickoff-template.md)."
+            exit 1
+          fi
+          signer=$(grep -oiE '^- \[x\] Understanding confirmed by PO/TL: @[A-Za-z0-9-]+' "$file" | sed -E 's/.*@//' | head -1)
+          if [[ "${signer,,}" == "${AUTHOR,,}" ]]; then
+            echo "::error::The kickoff must be confirmed by the PO/TL, not by the PR author (@$AUTHOR)."
+            exit 1
+          fi
+
+      - name: Every commit verified; code and tests by different AI tools
+        if: github.head_ref != 'chore/sprint-status-sync'
+        run: python3 scripts/check_ai_roles.py origin/${{ github.base_ref }} HEAD --branch "${{ github.head_ref }}"
+
+  build-test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # TODO(story 1.15): add the language/runtime setup and dependency install for the chosen stack.
+      - name: Lint, type-check, unit tests, browser tests at every viewport
+        run: |
+          source scripts/checks.env
+          ran=0
+          for pair in "Lint:$LINT_CMD" "Type-check:$TYPECHECK_CMD" "Unit tests:$UNIT_CMD" "Browser tests:$E2E_CMD"; do
+            name="${pair%%:*}"; cmd="${pair#*:}"
+            if [[ -z "$cmd" ]]; then echo "– $name: not configured yet (scripts/checks.env)"; continue; fi
+            echo "→ $name"; VIEWPORTS="$VIEWPORTS" bash -c "$cmd"; ran=1
+          done
+          [[ $ran == 1 ]] || echo "::warning::No checks configured yet. Story 1.15 must fill scripts/checks.env."

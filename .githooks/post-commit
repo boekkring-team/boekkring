@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# A verification is good for exactly one commit. The next change must be verified again.
+rm -f .git/boekkring-verified

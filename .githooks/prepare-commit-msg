@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Prepares every commit message so the team can see which story and issue it belongs to:
+#   - story branches: adds the story key to the subject, e.g. "feat(payouts): ... [5-10]"
+#   - adds "Refs: #<issue>" (remembered by scripts/start-story.sh), so the commit shows up
+#     in the issue's timeline on GitHub once it is pushed
+#   - adds the verification trailers from .git/boekkring-verified
+msg="$1"; source_kind="${2:-}"; stamp=".git/boekkring-verified"
+branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+
+# Story key in the subject (not for merges and squashes).
+if [[ "$branch" =~ ^story/([0-9]+)-([0-9]+)- && "$source_kind" != "merge" && "$source_kind" != "squash" ]]; then
+  tag="[${BASH_REMATCH[1]}-${BASH_REMATCH[2]}]"
+  subject="$(head -n1 "$msg")"
+  if [[ -n "$subject" && "$subject" != \#* && "$subject" != *"$tag"* ]]; then
+    { printf '%s %s\n' "$subject" "$tag"; tail -n +2 "$msg"; } > "$msg.tmp" && mv "$msg.tmp" "$msg"
+  fi
+fi
+
+[[ -f "$stamp" ]] || exit 0
+tree="$(sed -n 's/^tree=//p' "$stamp")"; tester="$(sed -n 's/^tester=//p' "$stamp")"; impl="$(sed -n 's/^implementer=//p' "$stamp")"
+issue="$(git config "branch.$branch.issue" 2>/dev/null || true)"
+add() { grep -qiE "^$1:" "$msg" || printf '%s: %s\n' "$1" "$2" >> "$msg"; }
+grep -qE '^[A-Za-z-]+: ' "$msg" || printf '\n' >> "$msg"
+[[ -n "$issue" ]] && add "Refs" "#$issue"
+add "AI-Impl" "$impl"; add "AI-Test" "$tester"; add "Verified-Tree" "$tree"
+exit 0

@@ -1,0 +1,44 @@
+name: Story
+description: One BMAD story = one issue = one PR
+title: "[<epic>.<story>] <short title>"
+labels: ["story"]
+body:
+  - type: input
+    id: key
+    attributes:
+      label: Story key
+      description: Same key as in sprint-status.yaml, e.g. 2-3-condition-grading
+    validations:
+      required: true
+  - type: input
+    id: brief-id
+    attributes:
+      label: MVP brief IDs
+      description: User story IDs from the MVP brief, e.g. S-11, A-06
+  - type: textarea
+    id: story
+    attributes:
+      label: Story
+      value: "As a … I want … so that …"
+    validations:
+      required: true
+  - type: textarea
+    id: ac
+    attributes:
+      label: Acceptance criteria (summary)
+      description: The full criteria live in the story file.
+  - type: checkboxes
+    id: ready
+    attributes:
+      label: Definition of Ready (PO)
+      options:
+        - label: Acceptance criteria are measurable
+        - label: Stories this depends on are done
+        - label: Design screen linked (if UI)
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: ["M – MVP", "S – should", "C – could"]
+    validations:
+      required: true

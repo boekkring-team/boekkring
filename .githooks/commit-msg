@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Every commit names the implementation tool and a DIFFERENT test tool.
+msg_file="$1"
+grep -qE '^(Merge|Revert) ' "$msg_file" && exit 0
+impl=$(sed -nE 's/^AI-Impl:\s*(\S+).*/\1/Ip' "$msg_file" | head -1 | tr 'A-Z' 'a-z')
+test=$(sed -nE 's/^AI-Test:\s*(\S+).*/\1/Ip' "$msg_file" | head -1 | tr 'A-Z' 'a-z')
+tree=$(sed -nE 's/^Verified-Tree:\s*(\S+).*/\1/Ip' "$msg_file" | head -1)
+if [[ -z "$impl" || -z "$test" || -z "$tree" ]]; then
+  echo "✗ Missing AI-Impl / AI-Test / Verified-Tree trailers. Run scripts/verify-story.sh first; the hooks add them." >&2; exit 1
+fi
+if [[ "$test" == "none" ]]; then echo "✗ AI-Test cannot be 'none': every change is tested by an AI tool." >&2; exit 1; fi
+if [[ "$impl" == "$test" ]]; then echo "✗ AI-Impl and AI-Test are the same tool ($impl)." >&2; exit 1; fi

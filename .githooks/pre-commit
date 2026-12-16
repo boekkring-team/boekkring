@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# No commit unless scripts/verify-story.sh passed on exactly the staged content.
+set -euo pipefail
+stamp=".git/boekkring-verified"
+branch="$(git rev-parse --abbrev-ref HEAD)"
+if [[ "$branch" == "main" ]]; then
+  echo "✗ Never commit on main. Run scripts/start-story.sh <key> to get a branch." >&2; exit 1
+fi
+if [[ ! -f "$stamp" ]]; then
+  echo "✗ Not verified. The TEST tool must test the change and run: scripts/verify-story.sh --tester <tool>" >&2; exit 1
+fi
+want="$(sed -n 's/^tree=//p' "$stamp")"
+have="$(git write-tree)"
+if [[ "$want" != "$have" ]]; then
+  echo "✗ The staged content changed after verification (or nothing was verified for it)." >&2
+  echo "  Re-run the tests: scripts/verify-story.sh --tester <tool>" >&2
+  exit 1
+fi
+if [[ -n "$(git diff --name-only)$(git ls-files --others --exclude-standard)" ]]; then
+  echo "✗ There are unstaged or untracked changes that were not part of the verification." >&2; exit 1
+fi
