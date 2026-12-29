@@ -7,7 +7,7 @@ Bu belge insanlar için. AI araçlarının uyduğu kurallar `AGENTS.md` içinde.
 | Rol | Kim | Ne yapar |
 |---|---|---|
 | Owner | Organization hesabı + 1 gerçek kişi | Repo ayarları, ruleset, sürüm etiketleri |
-| Scrum Master (SM) | Haftalık dönüşümlü bir developer | Sprint planlama, story hazırlığı, `sprint-status` senkron PR'ını onaylama |
+| Scrum Master (SM) | Haftalık dönüşümlü bir developer | Sprint planlama, story hazırlığı, `sprint-status` senkron PR'ının merge edilmesini takip etme |
 | Developer | Herkes | Story alır, geliştirir, PR açar, başkalarının PR'larını review eder |
 
 AI ile kod yazmak serbest. Hangi aracı kullandığın fark etmez (Claude Code, Codex, Cursor...). Ama **PR'ın sahibi sensin**: PR'daki her satırı okumuş ve anlamış olman gerekir.
@@ -48,7 +48,7 @@ Bir story ancak şunlar tamamsa `ready-for-dev` olur ve alınabilir:
    - Sorularını yaz.
 
    Soruları issue'ya yorum olarak da yaz.
-5. **Onay bekle.** Kickoff'unu (hedef, kabul kriteri → test eşleşmesi, sorular) issue'ya yorum olarak yaz. PO ya da Team Lead soruları **issue'da** cevaplar ve "Onaylandı" diye yazar. Sonra sen story dosyasındaki onay satırını onun adıyla doldurursun: `- [x] Understanding confirmed by PO/TL: @po-login, 2026-12-16, <issue yorumunun linki>`. **Bu onay gelmeden kod yazılmaz.** CI onaysız ya da PR sahibinin kendi adını yazdığı story PR'ını reddeder; reviewer linkteki onay yorumunu kontrol eder.
+5. **Başla.** Kickoff'unu (hedef, kabul kriteri → test eşleşmesi, sorular) issue'ya yorum olarak yaz ve devam et; ayrıca onay beklenmez (ADR-0004). Bir sorunun cevabı ne yapılacağını değiştiriyorsa yalnız o kısmı cevap gelene kadar yapma. Yanlış anlaşılan bir şeyi review'da reviewer yakalar, bu yüzden kickoff'u açık yaz.
 
 ### Kodlama ve test: iki farklı AI aracı, doğrulanmadan commit yok
 
@@ -67,16 +67,16 @@ Kodu yazan AI aracı ("KOD aracı") o kodu **asla** test etmez. Testi başka bir
 **Doğrulanmadan commit atılamaz.** Bunu üç katman sağlıyor:
 - **Bilgisayarında (pre-commit hook):** Doğrulanmamış ya da doğrulamadan sonra değişmiş içerik commit'lenemez. Bir doğrulama tek bir commit için geçerli; sonraki her değişiklik (review düzeltmesi dahil) aynı döngüden geçer.
 - **Commit mesajında (commit-msg hook):** Kod ve test aracı aynıysa ya da test aracı yoksa commit reddedilir.
-- **GitHub'da (CI):** Hook'lar `--no-verify` ile atlanabilir. Ama o zaman commit'in içeriği kaydedilen parmak iziyle (`Verified-Tree`) tutmaz; CI bunu yakalar ve PR merge edilemez. CI ayrıca bütün testleri 6 ekran boyutunda yeniden çalıştırır, kanıt raporunu ve kickoff onayını kontrol eder.
+- **GitHub'da (CI):** Hook'lar `--no-verify` ile atlanabilir. Ama o zaman commit'in içeriği kaydedilen parmak iziyle (`Verified-Tree`) tutmaz; CI bunu yakalar ve PR merge edilemez. CI ayrıca bütün testleri 6 ekran boyutunda yeniden çalıştırır, kanıt raporunu ve kickoff bölümünü kontrol eder.
 
 Bu sistem araç adlarının dürüst yazılmasına dayanır; hangi AI'ın gerçekten kullanıldığını kanıtlayamaz. Reviewer kanıt raporunu ve ekran görüntülerini PR'da kontrol eder.
 
 ### Bitiş
 
 11. **Push ve PR.** Story dosyasında `Status: review` olsun. PR template'ini doldur; UI değişikliği varsa kanıt klasöründeki ekran görüntülerini ekle.
-12. **İnsan review'ı.** PR'ı yazan dışında en az 1 kişi onaylar. Değişiklik istenirse 7–10. adımlar tekrarlanır.
+12. **İnsan review'ı.** PR'ı yazan dışında herhangi 1 kişinin onayı yeter; başka onay gerekmez. Değişiklik istenirse 7–10. adımlar tekrarlanır.
 13. **Merge.** Branch main'in gerisindeyse PR sayfasında **Update branch → Update with merge commit** (ya da yerelde `git fetch origin && git merge origin/main`). **Rebase yapma:** rebase commit'lerin içeriğini değiştirir, `Verified-Tree` tutmaz ve CI reddeder. Güncellemeden sonra CI testleri yeniden çalıştırır. CI yeşil ve onay varsa **squash merge**. Story dosyasını `done` yapmak için yeniden push etme: merge'den sonra senkron workflow'u story dosyasını `review` → `done` yapar.
-14. **Senkron.** Main'e merge olunca bir GitHub Action, merge olan story dosyasını `done` yapan ve `sprint-status.yaml` dosyasını güncelleyen bir PR açar. Bu PR'ı SM onaylar.
+14. **Senkron.** Main'e merge olunca bir GitHub Action, merge olan story dosyasını `done` yapan ve `sprint-status.yaml` dosyasını güncelleyen bir PR açar. Bu PR'ı, açan hesap dışında herhangi bir ekip üyesi onaylar; takibi SM'dedir.
 
 ### Bitmiş sayılma şartı (Definition of Done)
 
@@ -103,7 +103,7 @@ Bu sistem araç adlarının dürüst yazılmasına dayanır; hangi AI'ın gerçe
 - [ ] Story'nin kabul kriterlerinin hepsi karşılanmış mı?
 - [ ] Domain kuralları (`AGENTS.md` §4) bozulmuş mu? Özellikle not hesaplama, para (cent), komisyon.
 - [ ] Yeni davranış için test var mı, testler anlamlı mı?
-- [ ] Kickoff'u PO/TL onaylamış mı? Testleri, kodu yazan araçtan farklı bir araç mı yazmış (`AI-Impl` ve `AI-Test` farklı mı)?
+- [ ] Kickoff'taki anlayış story'nin kabul kriterleriyle uyuşuyor mu, cevapsız soru kalmış mı? Testleri, kodu yazan araçtan farklı bir araç mı yazmış (`AI-Impl` ve `AI-Test` farklı mı)?
 - [ ] Kanıt raporu ve 6 ekran boyutundaki görüntüler tasarımla uyumlu mu? Telefonda taşma ya da sıkışma var mı?
 - [ ] Gizli bilgi, gerçek veri ya da gereksiz bağımlılık eklenmiş mi?
 - [ ] UI değişikliği varsa ekran görüntüsü PR'da mı, tasarım referansına uyuyor mu?

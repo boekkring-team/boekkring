@@ -15,7 +15,7 @@ As a developer, I want browser tests in CI, so that acceptance criteria on scree
 
 ## Tasks / Subtasks
 
-- [ ] Kickoff filled in below and confirmed by the PO/TL in issue #5
+- [ ] Kickoff filled in below and posted as a comment in issue #5 (no confirmation needed, ADR-0004)
 - [ ] TEST tool: acceptance tests written and locked (`scripts/test-lock.sh lock`) before any code
 - [ ] AC1: A smoke test opens the home page in CI
   - [ ] TEST tool: acceptance test that proves AC1

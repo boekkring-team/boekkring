@@ -15,7 +15,7 @@ As a developer, I want an upload service for covers, logos and copy photos, so t
 
 ## Tasks / Subtasks
 
-- [ ] Kickoff filled in below and confirmed by the PO/TL in issue #10
+- [ ] Kickoff filled in below and posted as a comment in issue #10 (no confirmation needed, ADR-0004)
 - [ ] TEST tool: acceptance tests written and locked (`scripts/test-lock.sh lock`) before any code
 - [ ] AC1: Images are size-checked (≤ 10 MB) and type-checked (JPG, PNG, WebP)
   - [ ] TEST tool: acceptance test that proves AC1

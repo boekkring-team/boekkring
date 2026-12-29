@@ -15,7 +15,7 @@ As a developer, I want CI to fail on lint or type errors, so that style problems
 
 ## Tasks / Subtasks
 
-- [ ] Kickoff filled in below and confirmed by the PO/TL in issue #3
+- [ ] Kickoff filled in below and posted as a comment in issue #3 (no confirmation needed, ADR-0004)
 - [ ] TEST tool: acceptance tests written and locked (`scripts/test-lock.sh lock`) before any code
 - [ ] AC1: The Build and test job runs lint and type-check on every PR
   - [ ] TEST tool: acceptance test that proves AC1

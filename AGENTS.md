@@ -29,10 +29,10 @@ One story = one branch = one pull request. Never implement work that has no stor
    (`docs/team/story-kickoff-template.md`): goal in your own words, each acceptance
    criterion mapped to the test that will prove it, out of scope, open questions.
    Ambiguity is a question, never an assumption.
-4. **Stop and wait** until the PO/TL has confirmed the kickoff in a comment on the
-   GitHub issue. The human then fills the sign-off line in the story file with the
-   PO/TL's login, the date and a link to that comment
-   (`- [x] Understanding confirmed by PO/TL: @login, date, link`). CI rejects the PR otherwise.
+4. **Show the kickoff to the human you work for** and start when they say so. They post it,
+   with the questions, as a comment on the GitHub issue. Nobody else has to confirm it
+   (ADR-0004): the approval that counts is the pull-request review (2.4). If a question
+   decides what to build, do not build that part until it is answered in the issue.
 
 ### 2.2 Two tools, two roles — the coding tool never tests its own code
 
@@ -61,8 +61,9 @@ your role; if they did not, ask before doing anything.
 
 1. Story file `Status: review`, verified, committed, pushed; open the PR with the
    template filled in (screenshots from the evidence folder for UI changes).
-2. CI re-runs everything and checks the trailers, the evidence and the kickoff.
-3. A human teammate (not the author) reviews and approves; then squash merge.
+2. CI re-runs everything and checks the trailers, the evidence and that the story file has a kickoff.
+3. One human teammate, anyone except the author, reviews and approves; then squash merge.
+   No other approval is needed.
 4. If `main` moved on, update the branch with a **merge** (`git merge origin/main` or
    GitHub's "Update with merge commit"), never a rebase: rebased commits no longer
    match their `Verified-Tree` and CI rejects them.

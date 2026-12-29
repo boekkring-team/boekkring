@@ -2,10 +2,10 @@
 
 Paste this at the end of the story file before writing any code. The developer fills
 it in and posts it (or its summary and the questions) as a comment on the GitHub issue.
-The PO or team lead answers there and writes that the understanding is confirmed.
-The developer then ticks the sign-off line with the PO/TL's login, the date and a link
-to that comment. CI refuses a story PR whose box is not ticked or names the PR author;
-the reviewer opens the link and checks the confirmation.
+Then start; nobody has to confirm it first (ADR-0004). The PO or team lead answers the
+questions there. If a question decides what to build, hold back that part until it is
+answered. The PR reviewer compares the kickoff with the acceptance criteria and the code.
+CI refuses a story PR whose story file has no `## Kickoff` section.
 
 ```markdown
 ## Kickoff
@@ -39,7 +39,4 @@ the reviewer opens the link and checks the confirmation.
 ### Questions for PO / TL
 <!-- Each question also goes into the GitHub issue as a comment. Write the answer here. -->
 1.
-
-### Sign-off
-- [ ] Understanding confirmed by PO/TL: @name, YYYY-MM-DD, <link to the confirming issue comment>
 ```

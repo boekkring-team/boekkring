@@ -18,7 +18,7 @@ As a developer, I want colours, type, radius and spacing as shared tokens, so th
 
 ## Tasks / Subtasks
 
-- [ ] Kickoff filled in below and confirmed by the PO/TL in issue #15
+- [ ] Kickoff filled in below and posted as a comment in issue #15 (no confirmation needed, ADR-0004)
 - [ ] TEST tool: acceptance tests written and locked (`scripts/test-lock.sh lock`) before any code
 - [ ] AC1: Tokens match the Style guide board
   - [ ] TEST tool: acceptance test that proves AC1

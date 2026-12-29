@@ -15,7 +15,7 @@ As a developer, I want config from environment variables with a complete .env.ex
 
 ## Tasks / Subtasks
 
-- [ ] Kickoff filled in below and confirmed by the PO/TL in issue #7
+- [ ] Kickoff filled in below and posted as a comment in issue #7 (no confirmation needed, ADR-0004)
 - [ ] TEST tool: acceptance tests written and locked (`scripts/test-lock.sh lock`) before any code
 - [ ] AC1: The app refuses to start when a required variable is missing and names it
   - [ ] TEST tool: acceptance test that proves AC1

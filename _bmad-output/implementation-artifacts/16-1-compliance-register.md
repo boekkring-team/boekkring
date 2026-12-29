@@ -15,7 +15,7 @@ As a team lead, I want docs/legal/compliance.md kept current and reviewed by a D
 
 ## Tasks / Subtasks
 
-- [ ] Kickoff filled in below and confirmed by the PO/TL in issue #18
+- [ ] Kickoff filled in below and posted as a comment in issue #18 (no confirmation needed, ADR-0004)
 - [ ] TEST tool: acceptance tests written and locked (`scripts/test-lock.sh lock`) before any code
 - [ ] AC1: Each law lists the stories that implement it
   - [ ] TEST tool: acceptance test that proves AC1

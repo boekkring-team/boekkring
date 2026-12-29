@@ -7,7 +7,7 @@
 #
 # Checks, in order:
 #   1. you are on a story/fix/chore/process branch, not main
-#   2. story branches: kickoff signed off by the PO/TL (not by you)
+#   2. story branches: the story file exists and has a Kickoff section
 #   3. tests unchanged since the TEST tool locked them (code changes only)
 #   4. lint, type-check, unit tests and browser tests at all viewports pass
 #   5. the TEST tool's evidence report exists, says PASS, names the tester, and for UI
@@ -37,11 +37,8 @@ code_changed="$(echo "$changed" | grep -E "$CODE_PATHS" | grep -vE "$TEST_PATHS"
 if [[ "$branch" == story/* ]]; then
   story="_bmad-output/implementation-artifacts/$slug.md"
   [[ -f "$story" ]] || fail "Story file $story not found."
-  signer="$(grep -oiE '^- \[x\] Understanding confirmed by PO/TL: @[A-Za-z0-9-]+' "$story" | sed -E 's/.*@//' | head -1 || true)"
-  [[ -n "$signer" ]] || fail "Kickoff not signed off in $story. The PO/TL confirms in the issue; record it as: - [x] Understanding confirmed by PO/TL: @login, date, link"
-  me="$(git config user.github 2>/dev/null || git config user.name)"
-  [[ "$(lc "$signer")" != "$(lc "$me")" ]] || fail "You signed your own kickoff. The PO/TL must confirm it."
-  ok "Kickoff confirmed by @$signer"
+  grep -qE '^## Kickoff[[:space:]]*$' "$story" || fail "No '## Kickoff' section in $story. Fill it in before coding (docs/team/story-kickoff-template.md)."
+  ok "Kickoff section present"
 fi
 
 # 3. test lock

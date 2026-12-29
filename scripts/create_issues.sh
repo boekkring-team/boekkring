@@ -30,7 +30,7 @@ label M B60205 "Must: MVP"; label S FBCA04 "Should"; label C C5DEF5 "Could"
 label bug D73A4A "Something does not work as the story says"
 label process 5319E7 "Rules, CI, AGENTS.md, BMAD setup"
 label blocked B60205 "Waiting on something outside this story"
-label needs-po FBCA04 "Waiting for a PO decision or kickoff confirmation"
+label needs-po FBCA04 "Waiting for a PO decision or answer"
 label ready 0E8A16 "PO checked the Definition of Ready"
 label phase-2 EDEDED "After the MVP"
 python3 - <<'PY' | while IFS=$'\t' read -r kind name; do

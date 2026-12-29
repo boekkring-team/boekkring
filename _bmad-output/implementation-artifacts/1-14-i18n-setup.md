@@ -15,7 +15,7 @@ As a developer, I want all UI text in translation files, so that the site ships 
 
 ## Tasks / Subtasks
 
-- [ ] Kickoff filled in below and confirmed by the PO/TL in issue #12
+- [ ] Kickoff filled in below and posted as a comment in issue #12 (no confirmation needed, ADR-0004)
 - [ ] TEST tool: acceptance tests written and locked (`scripts/test-lock.sh lock`) before any code
 - [ ] AC1: nl-NL is the default locale; en is selectable
   - [ ] TEST tool: acceptance test that proves AC1

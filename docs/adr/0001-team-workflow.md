@@ -23,5 +23,6 @@ changes on `main`, and AI tools that follow the same rules.
 ## Consequences
 
 - No merge conflicts on the shared status file; one extra auto-PR after merges.
-- Process changes need their own PR approved by an owner (CODEOWNERS).
+- Process changes need their own PR approved by an owner (CODEOWNERS). All five
+  developers are owners, so any teammate except the author can approve (ADR-0004).
 - A slightly slower merge path (review + CI) in exchange for a trustworthy `main`.

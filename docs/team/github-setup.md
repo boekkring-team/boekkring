@@ -6,7 +6,7 @@
 2. **People → Invite member**: her developer kendi GitHub hesabıyla davet edilir.
    Ortak hesap Owner kalır. En az bir gerçek kişiyi de Owner yapın.
 3. **Teams** oluşturun:
-   - `owners`: repo ayarlarını yönetenler
+   - `owners`: 5 developer'ın hepsi (repo ayarları ve kural dosyalarının onayı)
    - `developers`: herkes (repo yetkisi: **Write**)
    - `reviewers`: yalnızca "Model 2" (onayı sadece belirli kişiler verir) kullanılacaksa
 4. **Settings → Authentication security → Require two-factor authentication** açık olsun.
@@ -42,7 +42,7 @@
 | → Required approvals | **1** |
 | → Dismiss stale approvals when new commits are pushed | ✅ |
 | → Require approval of the most recent reviewable push | ✅ |
-| → Require review from Code Owners | ✅ (CODEOWNERS'ta sadece süreç dosyaları tanımlıysa bu "Model 1"dir) |
+| → Require review from Code Owners | ✅ (CODEOWNERS'ta sadece süreç dosyaları tanımlıysa bu "Model 1"dir; beş developer'ın hepsi `owners` takımında olduğu için herhangi biri onaylayabilir) |
 | → Require conversation resolution before merging | ✅ |
 | → Allowed merge methods | Squash |
 | Require status checks to pass | ✅ |
