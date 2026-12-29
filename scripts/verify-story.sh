@@ -22,6 +22,7 @@ while [[ $# -gt 0 ]]; do case "$1" in --tester) tester="${2:-}"; shift 2 ;; *) e
 [[ -n "$tester" && "$tester" != "none" ]] || { echo "usage: scripts/verify-story.sh --tester <claude-code|codex|cursor|copilot|gemini>" >&2; exit 2; }
 
 fail() { echo "✗ $*" >&2; rm -f .git/boekkring-verified; exit 1; }
+lc() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }   # bash 3.2 (macOS) has no ${x,,}
 ok() { echo "✓ $*"; }
 
 branch="$(git rev-parse --abbrev-ref HEAD)"
@@ -39,7 +40,7 @@ if [[ "$branch" == story/* ]]; then
   signer="$(grep -oiE '^- \[x\] Understanding confirmed by PO/TL: @[A-Za-z0-9-]+' "$story" | sed -E 's/.*@//' | head -1 || true)"
   [[ -n "$signer" ]] || fail "Kickoff not signed off in $story. The PO/TL confirms in the issue; record it as: - [x] Understanding confirmed by PO/TL: @login, date, link"
   me="$(git config user.github 2>/dev/null || git config user.name)"
-  [[ "${signer,,}" != "${me,,}" ]] || fail "You signed your own kickoff. The PO/TL must confirm it."
+  [[ "$(lc "$signer")" != "$(lc "$me")" ]] || fail "You signed your own kickoff. The PO/TL must confirm it."
   ok "Kickoff confirmed by @$signer"
 fi
 
@@ -62,7 +63,7 @@ grep -qiE '^Result:\s*PASS\s*$' "$ev" || fail "$ev does not say 'Result: PASS'."
 grep -qiE "^Tester:\s*${tester}\s*$" "$ev" || fail "$ev must say 'Tester: $tester'."
 impl="$(grep -oiE '^Implementer:\s*\S+' "$ev" | awk '{print tolower($2)}' || true)"
 [[ -n "$impl" ]] || fail "$ev must say 'Implementer: <tool>'."
-[[ "$impl" != "${tester,,}" ]] || fail "Implementer and tester are the same tool ($impl). Use a different tool for testing."
+[[ "$impl" != "$(lc "$tester")" ]] || fail "Implementer and tester are the same tool ($impl). Use a different tool for testing."
 if grep -qiE '^UI:\s*yes' "$ev"; then
   for vp in $VIEWPORTS; do n="${vp%%:*}"
     ls "_bmad-output/test-evidence/$slug/"*"-$n.png" >/dev/null 2>&1 || fail "UI change: no screenshot for viewport '$n' (…-$n.png) in the evidence folder."
