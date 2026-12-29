@@ -12,10 +12,13 @@ root="$(git rev-parse --show-toplevel)"; cd "$root"
 source scripts/checks.env
 lock=".git/boekkring-test-lock"
 
+# sha256sum is not on every macOS PATH; shasum -a 256 is.
+sha256() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1"; else shasum -a 256 "$1"; fi; }
+
 snapshot() {
   { git diff --name-only origin/main -- . 2>/dev/null; git ls-files --others --exclude-standard; } \
     | sort -u | grep -E "$TEST_PATHS" | while read -r f; do
-        if [[ -f "$f" ]]; then echo "$(sha256sum "$f" | cut -c1-64)  $f"; else echo "deleted  $f"; fi
+        if [[ -f "$f" ]]; then echo "$(sha256 "$f" | cut -c1-64)  $f"; else echo "deleted  $f"; fi
       done
 }
 

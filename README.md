@@ -55,6 +55,7 @@ scripts/
 
 ## First steps for the team
 
+0. Everyone: read the team guide `docs/team/ekip-rehberi.md` (Turkish; also as `ekip-rehberi.html` and `.pdf`).
 1. Owner: follow `docs/team/github-setup.md`.
 2. Owner: `npx bmad-method install` (modules BMM + Test Architect), select every AI tool
    the team uses, commit (story 1.18). Everyone: `git config --global user.github <login>`
