@@ -29,7 +29,7 @@ same checklist.
 AGENTS.md                      rules for every AI coding agent (single source)
 CLAUDE.md                      imports AGENTS.md for Claude Code
 CONTRIBUTING.md                team workflow (Turkish)
-_bmad/                         BMAD install (created by `npx bmad-method install`)
+_bmad/                         BMAD 6.12.4 install (never edit by hand; team rules in `_bmad/custom/`)
 _bmad-output/
   planning-artifacts/          PRD, architecture, UX spec, epics.md
   implementation-artifacts/    story files + sprint-status.yaml (auto-synced)
@@ -57,11 +57,13 @@ scripts/
 
 0. Everyone: read the team guide `docs/team/ekip-rehberi.md` (Turkish; also as `ekip-rehberi.html` and `.pdf`).
 1. Owner: follow `docs/team/github-setup.md`.
-2. Owner: `npx bmad-method install` (modules BMM + Test Architect), select every AI tool
-   the team uses, commit (story 1.18). Everyone: `git config --global user.github <login>`
+2. BMAD is already installed and pinned (story 1.18); do not install it yourself. To repeat
+   the same install: `npx bmad-method@6.12.4 install --modules bmm,tea --tools claude-code,codex`.
+   Everyone: install `uv` (the BMAD skills need it), then `git config --global user.github <login>`
    and set up Playwright MCP in their AI tools (`docs/team/browser-testing.md`).
 3. PM/Architect (BMAD): PRD from the brief → architecture (decide ADR-0002) → review
-   and enrich the ready-made `epics.md` → sprint planning.
+   and enrich the ready-made `epics.md` → readiness check (`bmad-sprint-planning`; never let it
+   generate the sprint file, see `docs/team/bmad-rehberi.md`).
 4. Owner/SM: `PROJECT="Boekkring" scripts/create_issues.sh --sprint 0` to open the first sprint's issues
    (with every label) and add them to the Project board.
 5. Everyone: pick a story, follow `CONTRIBUTING.md`.

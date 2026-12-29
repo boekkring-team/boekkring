@@ -123,7 +123,7 @@ git push -u origin main
 3. BMAD'ı kur ve aynı şekilde main'e gönder (story 1.18 bunun kaydıdır):
 
 ```bash
-npx bmad-method install      # araçlar: Claude Code, Codex (+ ekipte kim ne kullanıyorsa); modüller: BMM + Test Architect
+npx bmad-method@6.12.4 install --modules bmm,tea --tools claude-code,codex   # sürüm sabit; 7.x kurma
 git add -A && git commit -m "chore(bmad): install BMAD for all team tools"
 git push
 ```
@@ -227,7 +227,7 @@ Issue'lar sprint sırasıyla açılır. Repoda başka issue ya da PR yokken Spri
 
 Bir kart ancak story dosyası varsa alınabilir. SM her sprintin başında, PO ile:
 
-1. BMAD *create story* ile o sprintin story dosyalarını yazdırır (`_bmad-output/implementation-artifacts/<anahtar>.md`, `Status: ready-for-dev`).
+1. O sprintin story dosyalarını `epics.md` ve `backlog.csv`'den yazdırır; Sprint 0 dosyaları örnektir (`_bmad-output/implementation-artifacts/<anahtar>.md`, `Status: ready-for-dev`).
 2. Dosyaları `chore/stories-sprint-1` gibi bir branch'te toplar. Diğer AI aracı dosyaları kontrol eder, `_bmad-output/test-evidence/stories-sprint-1/report.md` yazar (`Tester`, `Implementer`, `UI: no`, `Result: PASS`) ve `scripts/verify-story.sh --tester <araç>` çalıştırır. Sonra commit, PR, 1 onay, merge.
 3. Merge olunca kartları *Ready*'ye taşır ve PO'nun DoR onayını gösteren `ready` etiketini koyar. Developer'lar yalnız *Ready* sütunundan kart alır.
 
@@ -245,6 +245,7 @@ Amaç: kendi laptopunda, kendi GitHub hesabınla ve iki AI aracıyla (biri kod, 
 | Node.js (LTS) | `npx`, BMAD, AI araçları, Playwright | `node -v` |
 | GitHub CLI (`gh`) | Issue, PR ve board işlemleri; `start-story.sh` kartı bununla sana atar | `gh --version` |
 | Python 3 | `scripts/*.py` | `python3 --version` |
+| uv | BMAD komutları bununla çalışır | `uv --version` |
 | bash | `scripts/*.sh` | macOS ve Linux'ta hazır; Windows'ta **WSL** içinde çalış |
 
 ### 5.2 Git kimliğin ve GitHub girişi
@@ -299,7 +300,7 @@ Cursor, Copilot ya da Gemini CLI da olur; hepsi `AGENTS.md`'yi okur ve MCP deste
 
 ### 5.6 BMAD komutları
 
-BMAD'ı repoya owner bir kez kurdu (4.2). Developer'lar bir şey kurmaz; `git pull` yeter. Claude Code'da komutlar `/bmad…` olarak görünür; Codex'te installer'ın oluşturduğu klasörden gelir. Görünmüyorsa BMAD henüz repoya kurulmamıştır, owner'a söyle.
+BMAD'ı repoya owner bir kez kurdu (4.2). Sürüm **6.12.4**'e sabit. Developer'lar BMAD'ı kendisi kurmaz; `git pull` yeter. Tek gereksinim `uv` (5.1). Claude Code'da komutlar `/bmad…` olarak görünür; Codex'te installer'ın oluşturduğu klasörden gelir. Görünmüyorsa BMAD henüz repoya kurulmamıştır, owner'a söyle.
 
 ### 5.7 Kişisel ayarlar ve uygulamayı çalıştırmak
 
@@ -541,7 +542,7 @@ PO'nun açık kararları (`open-decisions.md`) story'leri bekletebilir; böyle b
 | Story dosyası (`Status:`) | Board sütunu | Kim değiştirir |
 | --- | --- | --- |
 | backlog | Backlog | — |
-| ready-for-dev | Ready | SM (create story) |
+| ready-for-dev | Ready | SM (story dosyası) |
 | (aynı kalır) | In progress | Kartı alan; dosya ilk commit'e kadar değişmez |
 | review | Review | Developer, doğrulamadan önce |
 | review | Changes requested | Reviewer kartı taşır; dosya değişmez |
@@ -552,12 +553,12 @@ PO'nun açık kararları (`open-decisions.md`) story'leri bekletebilir; böyle b
 Ayrıntılı tablo `docs/team/bmad-rehberi.md` içinde. Günlük işte kullanacakların:
 
 - `bmad-help`: "Şimdi ne yapmalıyım?" sorusunun cevabı. Takılınca ilk bu.
-- *Sprint planning* (SM): sprint başında.
-- *Create story* (SM, gerekirse PO ile): story dosyasını yazar. Kart *Ready*'ye ancak bundan sonra geçer.
-- TEA `atdd` (TEST aracı): koddan önce kabul testleri.
+- `bmad-sprint-planning` (SM): yalnız hazır olma kontrolü ve sprint durumu. **Plan ürettirme**, story anahtarlarını bozar.
+- Story dosyaları (SM, gerekirse PO ile): BMAD komutu yok, 4.7'deki gibi yazılır. Kart *Ready*'ye ancak bundan sonra geçer.
+- `bmad-testarch-atdd` (TEST aracı): koddan önce kabul testleri.
 - `bmad-build` (KOD aracı): testler yeşile dönene kadar kod.
 - `bmad-code-review`: PR açmadan önce kendi kontrolün; insan review'ının yerine geçmez.
-- Retrospektif: epic sonunda tüm ekip.
+- `bmad-retrospective`: epic sonunda tüm ekip.
 
 Otomatik döngüler (`bmad-build-auto` gibi) kullanılmaz: her story'yi ikinci bir AI aracı test eder ve doğrulanmadan commit atılmaz.
 
@@ -567,8 +568,8 @@ Sprintler 2 haftalık; MVP 8 sprint, yaklaşık 16 hafta; 5 developer ile sprint
 
 | Ne zaman | Ne | Kim | Board'da |
 | --- | --- | --- | --- |
-| Sprint başı (1. gün) | Sprint planlaması (BMAD sprint planning) | SM + ekip + PO | `create_issues.sh --sprint N`, Sprint alanı dolar (4.6) |
-| Sprint başı ve boyunca | Story dosyaları (create story), PR ile main'e | SM, gerekirse PO | Kartlar *Ready*'ye, `ready` etiketi (4.7) |
+| Sprint başı (1. gün) | Sprint planlaması (hazır olma kontrolü: `bmad-sprint-planning`) | SM + ekip + PO | `create_issues.sh --sprint N`, Sprint alanı dolar (4.6) |
+| Sprint başı ve boyunca | Story dosyaları (4.7), PR ile main'e | SM, gerekirse PO | Kartlar *Ready*'ye, `ready` etiketi (4.7) |
 | Her gün, 15 dk | Kısa toplantı: dün, bugün, engel, bekleyen review | SM yürütür | *Sprint board*: `blocked`, `needs-po`, sütun limitleri, 24 saati geçen review'lar |
 | Her gün | Review'lar | Herkes | *Review kuyruğu* |
 | Merge sonrası | Senkron PR'ını onaylamak | SM | `chore(bmad): sync sprint-status.yaml` |

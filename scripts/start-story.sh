@@ -57,7 +57,7 @@ git rev-parse HEAD > "$marker"
 
 echo
 if [[ ! -f "$story" ]]; then
-  echo "✗ $story does not exist. Create it with the BMAD create-story workflow first." >&2
+  echo "✗ $story does not exist. Ask the SM: story files are written at the start of each sprint." >&2
   exit 1
 fi
 if ! grep -qiE '^\**\s*status\**\s*:\**\s*(ready-for-dev|in-progress)' "$story"; then
