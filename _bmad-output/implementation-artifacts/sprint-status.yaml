@@ -3,35 +3,35 @@
 # Do not edit on feature branches: scripts/sync_sprint_status.py updates it on main.
 
 generated: 2026-12-15
-last_updated: 2026-12-15
+last_updated: 2026-12-29T20:22:53Z
 project: boekkring
 project_key: BOEKKRING
 tracking_system: file-system
 story_location: _bmad-output/implementation-artifacts
 
 development_status:
-  epic-1: backlog
-  1-1-decide-tech-stack: backlog
-  1-2-project-skeleton: backlog
-  1-3-ci-lint-typecheck: backlog
-  1-4-unit-test-runner: backlog
-  1-5-e2e-test-runner: backlog
-  1-6-database-migrations: backlog
+  epic-1: in-progress
+  1-1-decide-tech-stack: ready-for-dev
+  1-2-project-skeleton: ready-for-dev
+  1-3-ci-lint-typecheck: ready-for-dev
+  1-4-unit-test-runner: ready-for-dev
+  1-5-e2e-test-runner: ready-for-dev
+  1-6-database-migrations: ready-for-dev
   1-7-dev-seed-data: backlog
-  1-8-config-and-secrets: backlog
-  1-9-logging-error-tracking: backlog
-  1-10-email-service: backlog
-  1-11-file-storage: backlog
+  1-8-config-and-secrets: ready-for-dev
+  1-9-logging-error-tracking: ready-for-dev
+  1-10-email-service: ready-for-dev
+  1-11-file-storage: ready-for-dev
   1-12-staging-deploy: backlog
-  1-13-money-utilities: backlog
-  1-14-i18n-setup: backlog
+  1-13-money-utilities: ready-for-dev
+  1-14-i18n-setup: ready-for-dev
   1-15-verification-gate: backlog
   1-16-viewport-test-matrix: backlog
-  1-17-browser-test-tooling: backlog
-  1-18-bmad-install-pin: backlog
+  1-17-browser-test-tooling: ready-for-dev
+  1-18-bmad-install-pin: ready-for-dev
   epic-1-retrospective: optional
-  epic-2: backlog
-  2-1-design-tokens: backlog
+  epic-2: in-progress
+  2-1-design-tokens: ready-for-dev
   2-2-button-component: backlog
   2-3-form-components: backlog
   2-4-grade-status-chips: backlog
@@ -63,11 +63,11 @@ development_status:
   3-15-permission-model: backlog
   3-16-two-factor-auth: backlog
   epic-3-retrospective: optional
-  epic-4: backlog
+  epic-4: in-progress
   4-1-edition-model: backlog
   4-2-author-publisher-models: backlog
   4-3-genre-model: backlog
-  4-4-isbn-utils: backlog
+  4-4-isbn-utils: ready-for-dev
   4-5-isbndb-client: backlog
   4-6-google-books-client: backlog
   4-7-open-library-client: backlog
@@ -79,12 +79,12 @@ development_status:
   4-13-best-price-aggregate: backlog
   4-14-classics-rule: backlog
   epic-4-retrospective: optional
-  epic-5: backlog
+  epic-5: in-progress
   5-1-shop-model: backlog
   5-2-start-selling-entry: backlog
   5-3-onb-stepper-autosave: backlog
   5-4-onb-identity: backlog
-  5-5-kvk-btw-validators: backlog
+  5-5-kvk-btw-validators: ready-for-dev
   5-6-onb-business: backlog
   5-7-encrypt-sensitive: backlog
   5-8-dac7-on-trigger: backlog
@@ -286,8 +286,8 @@ development_status:
   15-10-first-catalog-import: backlog
   15-11-go-live-checklist: backlog
   epic-15-retrospective: optional
-  epic-16: backlog
-  16-1-compliance-register: backlog
+  epic-16: in-progress
+  16-1-compliance-register: ready-for-dev
   16-2-trader-info-display: backlog
   16-3-precontract-info: backlog
   16-4-ranking-transparency: backlog
@@ -301,7 +301,7 @@ development_status:
   16-12-trader-self-certification: backlog
   16-13-product-safety-process: backlog
   16-14-vat-scheme-invoices: backlog
-  16-15-gdpr-records-dpa: backlog
+  16-15-gdpr-records-dpa: ready-for-dev
   16-16-retention-jobs: backlog
   16-17-breach-procedure: backlog
   16-18-accessibility-statement: backlog
