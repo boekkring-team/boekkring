@@ -57,7 +57,7 @@ for r in rows:
             f"**Screen:** {r['screen'] or '—'} · **Brief:** {r['brief'] or '—'} · **Depends on:** {r['depends_on'] or '—'} · "
             f"**Planned sprint:** {r['sprint'] or 'phase 2'}\n\n"
             f"Branch: `story/{r['key']}` · Start with `scripts/start-story.sh {r['key']}`. "
-            f"The full story file is created with BMAD `create-story` before work starts.")
+            f"The SM adds the full story file at the start of the sprint, before work starts.")
     f = tempfile.NamedTemporaryFile("w", delete=False, suffix=".md", encoding="utf-8"); f.write(body); f.close()
     sprint_label = f"sprint-{r['sprint']}" if r["sprint"] else "phase-2"
     labels = ",".join(["story", r["epic"], r["priority"], sprint_label])

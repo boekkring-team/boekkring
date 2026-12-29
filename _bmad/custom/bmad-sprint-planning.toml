@@ -1,0 +1,7 @@
+# Boekkring team rules for bmad-sprint-planning (committed, applies to everyone).
+# Why: `sprint_plan.py generate` derives keys from story titles and would rename 203 of our
+# 274 story keys, which breaks issues, branches, story files and CI.
+[workflow]
+persistent_facts = [
+  "BOEKKRING RULE (overrides any workflow step): only the intents `readiness`, `status` and `validate` are allowed. Never run `sprint_plan.py generate`, never use the `fix` intent, and never write `_bmad-output/implementation-artifacts/sprint-status.yaml`, also not in headless mode. If asked to generate or repair the sprint plan, stop and explain: the plan lives in `docs/product/sprint-plan.md` and `docs/product/backlog.csv`, and `scripts/sync_sprint_status.py` updates the status file on main.",
+]

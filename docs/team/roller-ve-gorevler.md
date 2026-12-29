@@ -36,7 +36,7 @@ SM her hafta sırayla bu beş kişiden biridir; sıra sprint 0 planlamasında ya
 **Amaç:** İşin akması.
 
 - Sprint planlamasını yürütür (`sprint-planning`) ve sprint'in issue'larını açar (`scripts/create_issues.sh --sprint N`).
-- Story dosyalarının zamanında hazır olmasını sağlar (create story / PO ile refine).
+- Story dosyalarının zamanında hazır olmasını sağlar (sprint başında, `epics.md` ve `backlog.csv`'den; gerekirse PO ile iyileştirir).
 - Günlük kısa toplantıyı yürütür: dün, bugün, engel ve bekleyen review'lar.
 - `sprint-status.yaml` senkron PR'ını onaylar. Board'u temiz tutar.
 - Epic sonunda retrospektifi yürütür.

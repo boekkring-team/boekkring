@@ -13,27 +13,35 @@ Herkes istediği aracı kullanabilir. Uyum üç şeyle sağlanıyor:
 
 ## BMAD kurulumu (bir kez, owner yapar)
 
+BMAD repoda kurulu ve **6.12.4** sürümüne sabit. Developer'lar kurulum yapmaz; `git pull`
+yeter. Kurulumu yapan komut (yalnızca kayıt için, kendi başına çalıştırma):
+
 ```bash
-npx bmad-method install
+npx bmad-method@6.12.4 install --modules bmm,tea --tools claude-code,codex
 ```
 
-Kurulumda **ekibin kullandığı bütün araçları** seçin (ör. Claude Code + Codex + Cursor).
-Modüllerden **Test Architect (TEA)** modülünü de seçin. Test aracının kullanacağı
+Sürümü yazmadan çalıştırılan installer 7.x kurar. 7.x, `epics.md` ve `sprint-status.yaml`
+düzenini kaldırdığı için story'lerimiz, script'lerimiz ve CI ile çalışmaz.
+
+**Gereksinim:** BMAD skill'leri `uv` ile çalışır. Her laptopta `uv` kurulu olmalı
+(kontrol: `uv --version`; kurulum: `uv`'nin resmi sayfası).
+
+Kurulu araçlar: Claude Code ve Codex. **Test Architect (TEA)** modülü de kurulu. Test aracının kullanacağı
 `atdd` (önce başarısız kabul testleri) ve `trace` (kabul kriteri–test eşleşmesi)
 workflow'ları bu modülde geliyor.
-Installer her araç için kendi komut klasörünü oluşturur (`.claude/`, `.cursor/` …).
+Installer her araç için kendi klasörünü oluşturur: Claude Code `.claude/skills/`, Codex `.agents/skills/`.
 Oluşan `_bmad/` klasörünü ve araç klasörlerini commit'leyin ki herkes aynı BMAD
 sürümünü kullansın. Sürüm yükseltmesi ayrı bir `process/` PR'ı ile yapılır.
 
-Yeni bir araç ekleyecek developer installer'ı tekrar çalıştırıp yalnızca kendi aracını
-ekler ve bunu `process/` PR'ı olarak açar.
+Yeni bir araç ekleyecek developer installer'ı **aynı sürümle** tekrar çalıştırıp `--tools`
+listesine kendi aracını ekler ve bunu `process/` PR'ı olarak açar.
 
 ## Kişisel ayarlar (commit'lenmez)
 
 | Araç | Kişisel dosya |
 |---|---|
 | Claude Code | `CLAUDE.local.md`, `.claude/settings.local.json` |
-| BMAD | `_bmad/custom/*.user.toml` |
+| BMAD | `_bmad/config.user.toml`, `_bmad/custom/*.user.toml` |
 | Diğerleri | Aracın kullanıcı klasöründeki global ayarlar |
 
 Bunlar `.gitignore` içinde.
@@ -42,8 +50,8 @@ Bunlar `.gitignore` içinde.
 
 - **Claude Code:** Repo kökünde açın. `CLAUDE.md` → `AGENTS.md` otomatik yüklenir.
   BMAD komutları `/bmad...` olarak görünür.
-- **OpenAI Codex:** `AGENTS.md`'yi otomatik okur. BMAD workflow'larını Codex
-  entegrasyonu ya da plugin ile çağırın.
+- **OpenAI Codex:** `AGENTS.md`'yi otomatik okur. BMAD skill'leri `.agents/skills/`
+  klasöründen gelir; adıyla çağırın (ör. `bmad-help`).
 - **Cursor / Copilot:** `AGENTS.md`'yi okur. BMAD komutları installer'ın oluşturduğu
   klasörden gelir.
 

@@ -44,26 +44,34 @@ zaman şu söyler:
 bmad-help
 ```
 
-> BMAD hızlı gelişiyor ve komut adları sürümler arasında değişiyor. Örneğin eski
-> `dev-story` yerine yeni sürümlerde `bmad-build` geldi. Ekip **tek bir BMAD sürümüne
-> sabitlenir**. Aşağıdaki tablo o sürüme göre güncel tutulur. Emin değilsen `bmad-help`'e sor.
+> Ekip **BMAD 6.12.4** sürümüne sabitlendi (Test Architect 1.27.2). Aşağıdaki tablo bu sürüme
+> göredir. İnternetteki belgeler 7.x'i anlatıyor olabilir; oradaki komutlar bizde farklıdır.
+> Emin değilsen `bmad-help`'e sor. Skill'ler `uv` ister (`uv --version`).
 
 | Ne zaman | Kim | Komut (ajan veya skill) | Çıktı |
 |---|---|---|---|
-| Bir kez | Owner | `npx bmad-method install` (BMM + Test Architect/TEA modülleri, ekibin tüm AI araçları seçilir) | `_bmad/`, araç klasörleri |
+| Bir kez (yapıldı) | Owner | `npx bmad-method@6.12.4 install --modules bmm,tea --tools claude-code,codex` | `_bmad/`, araç klasörleri |
 | Planlama | PO + PM | `bmad-agent-pm` → PRD (`bmad-prd`) | `prd.md` |
 | Planlama | UX sorumlusu | `bmad-agent-ux-designer` → UX (`bmad-ux`), girdi: tasarım canvas'ı | UX dokümanı |
 | Çözüm | Team Lead | `bmad-agent-architect` → mimari (`bmad-architecture`), girdi: `docs/architecture/` | `architecture.md`, ADR-0002 |
 | Çözüm | PO / PM | `bmad-create-epics-and-stories` (hazır `epics.md`'yi gözden geçirip zenginleştirir) | `epics.md` |
-| Çözüm | Team Lead | Implementation readiness (PM veya Architect ajanının menüsünde `IR`) | Hazır olma raporu |
-| Her sprint başı | SM | Sprint planning (Developer ajanı menüsü `SP`) | `sprint-status.yaml` |
-| Her story öncesi | SM veya Developer | Create story (`CS`) ya da PO ajanı ile "refine story 2.3" | Story dosyası |
-| Story testleri | TEST aracı | TEA `atdd` (önce kabul testleri) + tarayıcı testi (`browser-testing.md`) | Testler, kanıt raporu |
-| Story kodu | KOD aracı | Developer ajanı: `bmad-build` (eski sürümlerde `bmad-dev-story`) | Kod |
+| Çözüm, sprint başı | Team Lead, SM | `bmad-sprint-planning`: yalnızca "check implementation readiness" | Hazır olma raporu |
+| Her sprint başı | SM | BMAD komutu yok: story dosyaları `epics.md` ve `backlog.csv`'den yazılır (örnek: Sprint 0 dosyaları), `chore/` PR'ı ile girer | Story dosyaları |
+| Story testleri | TEST aracı | `bmad-testarch-atdd` (önce kabul testleri) + tarayıcı testi (`browser-testing.md`) | Testler, kanıt raporu |
+| Story kodu | KOD aracı | `bmad-build` (Developer ajanı `bmad-agent-dev`) | Kod |
 | PR öncesi | KOD aracı sahibi | `bmad-code-review` | Review bulguları |
-| Epic sonu | Tüm ekip | Retrospektif (`ER` / `bmad-retrospective`) | Öğrenilenler |
-| Plan değişince | PO + Team Lead | Correct course (PM ajanı `CC`) | Güncel PRD, epic ve story'ler |
-| Her an | Herkes | `bmad-help`, sprint durumu (`bmad-sprint-status`) | Ne yapmalıyım? |
+| Epic sonu | Tüm ekip | `bmad-retrospective` | Öğrenilenler |
+| Plan değişince | PO + Team Lead | `bmad-correct-course` | Güncel PRD, epic ve story'ler |
+| Her an | Herkes | `bmad-help`; sprint durumu: `bmad-sprint-planning` → "show sprint status" | Ne yapmalıyım? |
+
+**Dikkat, `bmad-sprint-planning` ile sprint planı ÜRETME.** Bu komut story anahtarlarını
+başlıklardan yeniden türetir; denemede 274 anahtarın 203'ü değişti. Issue, branch ve CI
+bağlantıları kopar. Yalnızca hazır olma kontrolü, durum gösterme ve doğrulama için kullanılır.
+Plan `sprint-plan.md` ve `backlog.csv`'dedir.
+
+**Ekip ayarları** `_bmad/custom/` klasöründe ve herkeste geçerli: `bmad-build` commit atmaz ve
+`sprint-status.yaml`'a dokunmaz; `bmad-sprint-planning` plan üretmez. Bunlar AI aracına verilen
+talimattır; asıl koruma yine hook'lar ve CI'dır.
 
 **Kullanmıyoruz:** `bmad-build-auto` ve benzeri, insan müdahalesi olmadan çalışan
 otomatik döngüler. Bizim kuralımızda her story'yi ikinci bir AI aracı test eder ve
@@ -80,7 +88,7 @@ Bir BMAD workflow'u kendisi commit atmaya çalışırsa pre-commit hook onu da d
   girmezse yok sayılır. AI araçları sadece dosyaları okur.
 - **BMAD çıktıları da PR'dan geçer.** PRD, mimari ve `epics.md` değişiklikleri `process/` ya da
   `chore/` branch'iyle, review ile girer.
-- **Sürüm yükseltmesi ayrı iş.** `npx bmad-method install` ile güncelleme ayrı bir `process/`
+- **Sürüm yükseltmesi ayrı iş.** Installer'ı yeni bir sürümle çalıştırmak ayrı bir `process/`
   PR'ıdır. Komut tablosu aynı PR'da güncellenir.
 
 ## Bir developer'ın günü

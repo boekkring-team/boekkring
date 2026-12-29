@@ -7,6 +7,9 @@
 CLAUDE.local.md
 .claude/settings.local.json
 _bmad/custom/*.user.toml
+_bmad/config.user.toml
+_bmad/render/*
+!_bmad/render/.gitignore
 
 # OS / editors
 .DS_Store
