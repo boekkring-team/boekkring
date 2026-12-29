@@ -3,7 +3,7 @@
 # Do not edit on feature branches: scripts/sync_sprint_status.py updates it on main.
 
 generated: 2026-12-15
-last_updated: 2026-12-29T20:22:53Z
+last_updated: 2026-12-29T20:59:05Z
 project: boekkring
 project_key: BOEKKRING
 tracking_system: file-system
@@ -28,7 +28,7 @@ development_status:
   1-15-verification-gate: backlog
   1-16-viewport-test-matrix: backlog
   1-17-browser-test-tooling: ready-for-dev
-  1-18-bmad-install-pin: ready-for-dev
+  1-18-bmad-install-pin: done
   epic-1-retrospective: optional
   epic-2: in-progress
   2-1-design-tokens: ready-for-dev

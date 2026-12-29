@@ -1,6 +1,6 @@
 # Story 1.18: Install and pin BMAD with all team tools
 
-Status: review
+Status: done
 
 GitHub issue: #14 · Epic 1: Foundation and developer setup · Priority: M · Sprint: 0
 
