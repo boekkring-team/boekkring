@@ -102,7 +102,7 @@ The team is **5 developers** (Mustafa Saritas, Mustafa Kiran, Abdulkadir, Ali, Y
 
 - `scripts/start-story.sh` now assigns the story's GitHub issue to you and stops if someone else already has it; the issue number is remembered for the branch.
 - Commits on a story branch get the story key in the subject (`[5-10]`) and a `Refs: #<issue>` line automatically, so they show up on the issue.
-- Kickoff sign-off: the PO/TL confirms in a comment on the issue; the developer records it with the comment link (a local story file cannot be edited by the PO before the first commit).
+- (Replaced on 29 December by ADR-0004.) Kickoff sign-off: the PO/TL confirms in a comment on the issue; the developer records it with the comment link (a local story file cannot be edited by the PO before the first commit).
 - Branches that fall behind `main` are updated with a **merge**, not a rebase: a rebase changes every commit's content, so `Verified-Tree` no longer matches and CI rejects the PR.
 - After merge, the sync workflow sets the story file from `review` to `done`; nobody pushes again after approval.
 - `scripts/create_issues.sh` creates every label it needs (epic-1 … epic-17, M/S/C, sprint-N, phase-2, bug, process, blocked, needs-po, ready), opens issues in sprint order and can add them to the Project (`PROJECT=...`).

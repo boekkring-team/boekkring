@@ -95,8 +95,8 @@ Bir BMAD workflow'u kendisi commit atmaya çalışırsa pre-commit hook onu da d
 
 1. Sabah: `bmad-help` ya da sprint durumu → board'a bak → bir story al, issue'yu kendine ata.
 2. `scripts/start-story.sh <key>` → son değişiklikleri oku.
-3. Story'yi ve ekranını oku → kickoff'u yaz → soruları issue'ya sor → PO/TL onayını bekle.
-   Beklerken başka bir story'nin testini yapabilir ya da PR review'ı yapabilirsin.
+3. Story'yi ve ekranını oku → kickoff'u yaz → soruları issue'ya sor → başla; onay beklenmez.
+   Bir soru işi durduruyorsa beklerken başka bir story'nin testini yapabilir ya da PR review'ı yapabilirsin.
 4. TEST aracı: testler ve test planı → `scripts/test-lock.sh lock`.
 5. KOD aracı: testler yeşile dönene kadar kod.
 6. TEST aracı: tüm testler, tarayıcıda 6 ekran boyutunda kullanıcı testi, kanıt raporu →

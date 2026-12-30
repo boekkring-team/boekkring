@@ -1,6 +1,6 @@
 # Boekkring ekip rehberi: BMAD ve GitHub Projects ile çalışma
 
-15 december 2026 · Mustafa Saritas
+2026-12-15 · Mustafa Saritas
 
 ## 1. Kısaca: proje bir bakışta
 
@@ -88,9 +88,9 @@ Aklında kalsın diye en önemli 8 kural:
 
 1. Story'si olmayan iş yapılmaz. Bir story = bir issue = bir branch = bir PR.
 2. Kodu yazan AI aracı o kodu test etmez. Her story'de iki farklı araç vardır: biri KOD, biri TEST.
-3. Kickoff'u PO ya da TL issue'da onaylamadan kod yazılmaz.
+3. Kod yazmadan önce kickoff'unu issue'ya yaz; ayrıca onay beklenmez.
 4. Doğrulanmadan commit yok: `scripts/verify-story.sh` geçmeden `git commit` çalışmaz; `--no-verify` yasak.
-5. Main'e doğrudan push yok; kendi PR'ını onaylayamazsın; en az 1 insan onayı şart.
+5. Main'e doğrudan push yok; kendi PR'ını onaylayamazsın; PR'ı açan dışında herhangi 1 kişinin onayı yeter.
 6. Branch'i güncellerken **merge**, asla **rebase** (CI reddeder).
 7. `sprint-status.yaml` elle değiştirilmez; main'de otomatik güncellenir.
 8. Arayüz metinleri Felemenkçe; her ekran telefon, tablet ve masaüstünde (Safari dahil) çalışır.
@@ -103,7 +103,7 @@ Bu bölümü bir kişi (owner) bir kez yapar; 1–2 saat sürer. **Sıra önemli
 
 1. github.com'da sağ üstteki **+ → New organization → Free**. Ad örneği: `boekkring-nl`.
 2. **People → Invite member:** 5 developer'ı (Mustafa Saritas, Mustafa Kiran, Abdulkadir, Ali, Yasin) ve PO'yu kendi GitHub kullanıcı adlarıyla davet et. Herkes daveti e-postadan kabul eder.
-3. **Teams → New team:** `owners` (repo ayarlarını yöneten 1–2 kişi) ve `developers` (5 developer, repo yetkisi **Write**).
+3. **Teams → New team:** `owners` (5 developer'ın hepsi; böylece kural dosyalarını da herhangi biri onaylayabilir) ve `developers` (5 developer, repo yetkisi **Write**).
 4. **Settings → Authentication security → Require two-factor authentication** işaretli olsun.
 
 ### 4.2 Repo ve ilk yükleme
@@ -157,7 +157,7 @@ Bu iki commit'e hook'lar karışmaz, çünkü hook'lar bir bilgisayarda ancak `s
 | Require a pull request before merging | ✅, Required approvals: **1** |
 | Dismiss stale approvals when new commits are pushed | ✅ |
 | Require approval of the most recent reviewable push | ✅ |
-| Require review from Code Owners | ✅ (yalnız kural dosyaları için owners onayı) |
+| Require review from Code Owners | ✅ (yalnız kural dosyaları için; beş developer da owners takımında, herhangi biri onaylar) |
 | Require conversation resolution before merging | ✅ |
 | Allowed merge methods | Squash |
 | Require status checks to pass | ✅, Require branches to be up to date ✅, checks: `Process checks`, `Build and test` |
@@ -275,7 +275,7 @@ cp .env.example .env                       # .env asla commit'lenmez
 
 1. Claude Code'u resmi kurulum sayfasındaki komutla kur.
 2. Repo klasöründe `claude` yaz; ilk açılışta tarayıcıda Claude hesabınla giriş yaparsın. Ücretli bir Claude planı ya da ekibin verdiği API erişimi gerekir.
-3. Kontrol: Claude Code'a "Bu repoda bir story nasıl başlatılır?" diye sor. Cevapta `scripts/start-story.sh` ve kickoff onayı geçmeli; geçiyorsa kurallar (`CLAUDE.md` → `AGENTS.md`) yüklenmiş demektir.
+3. Kontrol: Claude Code'a "Bu repoda bir story nasıl başlatılır?" diye sor. Cevapta `scripts/start-story.sh` ve kickoff geçmeli; geçiyorsa kurallar (`CLAUDE.md` → `AGENTS.md`) yüklenmiş demektir.
 4. Tarayıcı testi için Playwright MCP:
 
 ```bash
@@ -348,30 +348,18 @@ Sonra board'da kartı *In progress*'e sürükle.
 
 **Diğerleri ne görür:** kartın üstünde Ali'nin avatarı, kart *In progress*'te; issue #20'de "ali-dev self-assigned this". Kimse bu kartı almaz; alan olsa bile betik onu durdurur.
 
-### Adım 3: Kickoff ve PO/TL onayı
+### Adım 3: Kickoff (onay beklenmez)
 
 1. AI aracına de ki: "AGENTS.md 2.1'e göre 1-7-dev-seed-data story'sinin dosyasındaki Kickoff bölümünü doldur." Hedef, her kabul kriteri → onu kanıtlayacak test, kapsam dışı ve sorular yazılır (`docs/team/story-kickoff-template.md`).
-2. Kickoff'un özetini ve sorularını issue #20'ye yorum olarak yaz, kartı işaretle:
+2. Kickoff'un özetini ve sorularını issue #20'ye yorum olarak yaz, sonra devam et:
 
 ```bash
 gh issue comment 20 --body "Kickoff: ... Sorular: 1) ... 2) ..."
-gh issue edit 20 --add-label needs-po
 ```
 
-3. PO ya da TL issue'da cevaplar ve "Onaylandı" yazar (1 iş günü içinde).
-4. Onay yorumunun linkini kopyala (yorumun saatine tıkla) ve story dosyasındaki onay satırını doldur, etiketi kaldır:
+3. Bir sorunun cevabı ne yapılacağını değiştiriyorsa yalnız o kısmı bekletir, karta `needs-po` etiketi koyarsın. PO ya da TL soruyu issue'da 1 iş günü içinde cevaplar.
 
-```markdown
-- [x] Understanding confirmed by PO/TL: @po-login, 2026-12-16, https://github.com/boekkring-nl/boekkring/issues/20#issuecomment-123
-```
-
-```bash
-gh issue edit 20 --remove-label needs-po
-```
-
-Kendi adını yazarsan betik ve CI reddeder. **Bu onay gelmeden kod yazılmaz.**
-
-**Diğerleri ne görür:** issue #20'nin konuşmasında kickoff ve onay; onay beklerken kartta sarı `needs-po` etiketi.
+**Diğerleri ne görür:** issue #20'nin konuşmasında kickoff ve sorular; cevap bekleyen soru varsa kartta sarı `needs-po` etiketi.
 
 ### Adım 4: Testler önce (TEST aracı: Codex)
 
@@ -394,7 +382,7 @@ UI: no
 Result: PASS
 ```
 
-4. Hepsi geçtiyse: `scripts/verify-story.sh --tester codex`. Betik kickoff onayını, test kilidini, testleri ve raporu kontrol eder; her şeyi stage eder ve bu içeriğin parmak izini kaydeder. Hata bulunursa `Result: FAIL` yazılır, iş Adım 5'e döner.
+4. Hepsi geçtiyse: `scripts/verify-story.sh --tester codex`. Betik kickoff bölümünü, test kilidini, testleri ve raporu kontrol eder; her şeyi stage eder ve bu içeriğin parmak izini kaydeder. Hata bulunursa `Result: FAIL` yazılır, iş Adım 5'e döner.
 
 ### Adım 7: Commit (bu task'a ait olduğu nasıl görünür)
 
@@ -486,7 +474,7 @@ Branch main'den ayrılır; commit'ler orada birikir. Main ilerlerse onu branch'e
 
 Onay var ve CI yeşilse Ali **Squash and merge** der. Main'e tek commit girer: `[1.7] Add a dev seed command with fake data (#60)`, açıklamasında `Closes #20`.
 
-**Kendiliğinden olanlar:** issue #20 kapanır, kart *Done*'a geçer, branch silinir. Bir GitHub Action story dosyasını `review` → `done` yapan ve `sprint-status.yaml`'ı güncelleyen bir PR açar; onu SM onaylar. Ali yeniden push etmez.
+**Kendiliğinden olanlar:** issue #20 kapanır, kart *Done*'a geçer, branch silinir. Bir GitHub Action story dosyasını `review` → `done` yapan ve `sprint-status.yaml`'ı güncelleyen bir PR açar; onu, açan hesap dışında herhangi biri onaylar. Ali yeniden push etmez.
 
 ### Adım 14: Temizlik ve sıradaki kart
 
@@ -511,9 +499,9 @@ Sonra Adım 1'e dön. Bekleyen bir review varsa yeni kart almadan önce onu yap.
 
 ## 7. Review nasıl yapılır
 
-Her PR'ı yazan dışında en az 1 kişi onaylar; GitHub kendi PR'ını onaylamana izin vermez. Varsayılan sıra (PR sahibinden sonraki kişi): **Mustafa Saritas → Mustafa Kiran → Abdulkadir → Ali → Yasin → Mustafa Saritas**. Sıradaki kişi izinliyse bir sonraki. Süre: **24 saat**.
+Merge için PR'ı yazan dışında herhangi 1 kişinin onayı yeter; PO ya da TL onayı gerekmez. GitHub kendi PR'ını onaylamana izin vermez. Varsayılan sıra (PR sahibinden sonraki kişi): **Mustafa Saritas → Mustafa Kiran → Abdulkadir → Ali → Yasin → Mustafa Saritas**. Sıradaki kişi izinliyse bir sonraki. Süre: **24 saat**.
 
-1. **Conversation** sekmesi: CI kontrolleri yeşil mi? `Closes #<no>` var mı? Kickoff onay linki açılıyor ve PO/TL onaylamış mı?
+1. **Conversation** sekmesi: CI kontrolleri yeşil mi? `Closes #<no>` var mı? Kickoff'taki anlayış kabul kriterleriyle uyuşuyor mu, cevapsız soru kalmış mı?
 2. **Files changed**: kodu satır satır oku; soru ya da sorun olan satıra yorum yaz.
 3. Kontrol listesi:
    - [ ] Story'nin bütün kabul kriterleri karşılanmış ve testle kanıtlanmış.
@@ -572,7 +560,7 @@ Sprintler 2 haftalık; MVP 8 sprint, yaklaşık 16 hafta; 5 developer ile sprint
 | Sprint başı ve boyunca | Story dosyaları (4.7), PR ile main'e | SM, gerekirse PO | Kartlar *Ready*'ye, `ready` etiketi (4.7) |
 | Her gün, 15 dk | Kısa toplantı: dün, bugün, engel, bekleyen review | SM yürütür | *Sprint board*: `blocked`, `needs-po`, sütun limitleri, 24 saati geçen review'lar |
 | Her gün | Review'lar | Herkes | *Review kuyruğu* |
-| Merge sonrası | Senkron PR'ını onaylamak | SM | `chore(bmad): sync sprint-status.yaml` |
+| Merge sonrası | Senkron PR'ını onaylamak | Açan hesap dışında herkes; SM takip eder | `chore(bmad): sync sprint-status.yaml` |
 | Sprint sonu | Demo (staging'de) ve kapanış | Ekip + PO | Bitmeyen kartların Sprint alanı bir sonraki sprint olur |
 | Epic sonu | Retrospektif (BMAD) | Tüm ekip | Öğrenilenler dosyaya yazılır |
 
@@ -589,7 +577,7 @@ Kuralların tamamı `CONTRIBUTING.md` ve `AGENTS.md`'de; burada board'la bağlan
 - [ ] Kabul kriterleri ölçülebilir.
 - [ ] Bağlı olduğu story'ler Done.
 - [ ] Tasarım ekranı (canvas'taki adı, ör. `OnbPayout`) story'de yazılı.
-- [ ] Story dosyası BMAD ile yazıldı, main'de ve `ready-for-dev`.
+- [ ] Story dosyası yazıldı, main'de ve `ready-for-dev`.
 - [ ] PO okudu, issue'da `ready` etiketi var; karar bekleyen açık soru yok.
 - [ ] Yaklaşık 1 günlük iş, testler hariç \~300 satırı geçmeyecek; geçecekse önce bölünür.
 
@@ -598,7 +586,7 @@ Kuralların tamamı `CONTRIBUTING.md` ve `AGENTS.md`'de; burada board'la bağlan
 - [ ] Bütün kabul kriterleri testle kanıtlandı.
 - [ ] Testleri, kodu yazandan farklı bir AI aracı yazdı ve doğruladı; kanıt raporu `Result: PASS`.
 - [ ] UI değiştiyse 6 ekran boyutunda ekran görüntüsü var, tasarımla uyumlu, metinler Felemenkçe.
-- [ ] CI yeşil, en az 1 insan onayı var, PR squash merge edildi.
+- [ ] CI yeşil, PR'ı açan dışında 1 kişi onayladı, PR squash merge edildi.
 - [ ] Story dosyası güncel (görevler, Dev Agent Record, File List).
 
 ### AI araçları: kim neyi yapar
@@ -627,18 +615,18 @@ Kuralların tamamı `CONTRIBUTING.md` ve `AGENTS.md`'de; burada board'la bağlan
 | --- | --- |
 | `start-story.sh` "already assigned" diyor | Kart başkasında. Başka bir *Ready* kartı al. |
 | `start-story.sh` "No open GitHub issue found" diyor | Issue henüz açılmamış ya da story anahtarı yanlış. SM'e söyle; o sırada issue'yu kendine elle ata. |
-| `start-story.sh` "not ready-for-dev" diyor | Story dosyası main'de yok ya da PO onayı eksik. SM'e söyle. |
+| `start-story.sh` "not ready-for-dev" diyor | Story dosyası main'de `ready-for-dev` değil. SM'e söyle. |
 | Commit "Not verified" diye reddedildi | `verify-story.sh` geçmedi ya da sonra bir dosya değişti. TEST aracıyla yeniden test et ve doğrula. |
 | Commit "AI-Impl and AI-Test are the same tool" | Kod ve test aynı araçla yapılmış. Testleri diğer araçla yaptır. |
 | "Test files changed after the TEST tool locked them" | KOD aracı test dosyasına dokunmuş. Değişikliği TEST aracına göster; doğruysa o kilitler (`test-lock.sh lock`). |
-| "Kickoff not signed off" | Onay satırı yok ya da kendi adın yazılı. PO/TL'nin issue'daki onayını adıyla ve linkiyle yaz. |
+| "No '## Kickoff' section" | Story dosyasına `docs/team/story-kickoff-template.md` bölümünü ekle ve doldur. |
 | CI "Verified-Tree mismatch" | Rebase yapıldı ya da `--no-verify` ile commit atıldı. Branch'i main'den yeniden aç, değişikliği yeniden doğrula; bundan sonra hep merge ile güncelle. |
 | PR "out-of-date" | **Update branch → Update with merge commit**, sonra `git pull`. |
 | Yeni commit attım, onay kayboldu | Doğru davranış (ruleset). Reviewer'dan yeniden review iste. |
 | PR merge oldu ama kart Done'a gitmedi | PR açıklamasında `Closes #<no>` yok ya da yanlış numara. Issue'yu elle kapat; kart Done'a gider. |
 | Kart Review'a kendiliğinden geçmedi | *Pull request linked to issue* otomasyonu kapalı ya da PR'da `Closes #` yok. Kartı elle taşı. |
 | Ready'de kart yok | SM'e söyle; bu arada bekleyen bir PR'ı review et. |
-| PO onayı 1 gündür gelmedi | Kartta `needs-po` olsun, günlük toplantıda söyle. |
+| PO cevabı 1 gündür gelmedi | Kartta `needs-po` olsun, günlük toplantıda söyle. |
 | Story 1 günden uzun sürüyor | Kickoff'ta fark edilirse kod yazmadan bölünür; sonradan fark edilirse Team Lead'e söyle. |
 | Bir bug buldum | *Bug* template'iyle issue aç; board'a kendiliğinden düşer, SM önceliğini belirler. Düzeltme `fix/<kısa-ad>` branch'inde yapılır. |
 | PO yalnız takip etmek istiyor | Project'i açması yeter: *Sprint board* ve *Yol haritası*. GitHub mobil uygulamasında da görünür. |

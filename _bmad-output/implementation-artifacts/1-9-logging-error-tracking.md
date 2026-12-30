@@ -15,7 +15,7 @@ As a developer, I want structured logs and captured exceptions, so that problems
 
 ## Tasks / Subtasks
 
-- [ ] Kickoff filled in below and confirmed by the PO/TL in issue #8
+- [ ] Kickoff filled in below and posted as a comment in issue #8 (no confirmation needed, ADR-0004)
 - [ ] TEST tool: acceptance tests written and locked (`scripts/test-lock.sh lock`) before any code
 - [ ] AC1: Each request logs method, path, status and duration
   - [ ] TEST tool: acceptance test that proves AC1

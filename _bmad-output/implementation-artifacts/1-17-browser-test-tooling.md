@@ -15,7 +15,7 @@ As a developer, I want Playwright MCP set up and documented for Claude Code, Cod
 
 ## Tasks / Subtasks
 
-- [ ] Kickoff filled in below and confirmed by the PO/TL in issue #13
+- [ ] Kickoff filled in below and posted as a comment in issue #13 (no confirmation needed, ADR-0004)
 - [ ] TEST tool: acceptance tests written and locked (`scripts/test-lock.sh lock`) before any code
 - [ ] AC1: docs/team/browser-testing.md has working setup steps per tool
   - [ ] TEST tool: acceptance test that proves AC1

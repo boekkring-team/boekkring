@@ -15,7 +15,7 @@ As a developer, I want validators for KVK (8 digits) and Dutch BTW id (NL + 9 di
 
 ## Tasks / Subtasks
 
-- [ ] Kickoff filled in below and confirmed by the PO/TL in issue #17
+- [ ] Kickoff filled in below and posted as a comment in issue #17 (no confirmation needed, ADR-0004)
 - [ ] TEST tool: acceptance tests written and locked (`scripts/test-lock.sh lock`) before any code
 - [ ] AC1: Clear error messages from the Onboarding board
   - [ ] TEST tool: acceptance test that proves AC1

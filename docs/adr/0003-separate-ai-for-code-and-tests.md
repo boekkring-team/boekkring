@@ -24,8 +24,9 @@ independent tool is always available.
   that content. Red tests are never committed.
 - Every commit carries `AI-Impl`, `AI-Test` and `Verified-Tree`; CI rejects commits
   whose tree differs from the verified one, and commits where both tools are the same.
-- No code is written before the PO/TL confirms the developer's understanding of the
-  story (kickoff sign-off, checked locally and in CI).
+- ~~No code is written before the PO/TL confirms the developer's understanding of the
+  story (kickoff sign-off, checked locally and in CI).~~ Superseded by
+  [ADR-0004](0004-one-peer-review.md).
 
 ## Consequences
 

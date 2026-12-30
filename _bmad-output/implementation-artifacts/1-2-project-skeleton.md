@@ -15,7 +15,7 @@ As a developer, I want the app to start locally with one documented command, so 
 
 ## Tasks / Subtasks
 
-- [ ] Kickoff filled in below and confirmed by the PO/TL in issue #2
+- [ ] Kickoff filled in below and posted as a comment in issue #2 (no confirmation needed, ADR-0004)
 - [ ] TEST tool: acceptance tests written and locked (`scripts/test-lock.sh lock`) before any code
 - [ ] AC1: Given a fresh clone, When I run the install and run commands, Then a placeholder home page loads
   - [ ] TEST tool: acceptance test that proves AC1

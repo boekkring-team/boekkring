@@ -15,7 +15,7 @@ As a developer, I want one email-sending interface with a local catcher in dev, 
 
 ## Tasks / Subtasks
 
-- [ ] Kickoff filled in below and confirmed by the PO/TL in issue #9
+- [ ] Kickoff filled in below and posted as a comment in issue #9 (no confirmation needed, ADR-0004)
 - [ ] TEST tool: acceptance tests written and locked (`scripts/test-lock.sh lock`) before any code
 - [ ] AC1: Emails sent in dev appear in the local inbox
   - [ ] TEST tool: acceptance test that proves AC1

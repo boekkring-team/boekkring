@@ -15,7 +15,7 @@ As a developer, I want one money helper used everywhere, so that amounts never h
 
 ## Tasks / Subtasks
 
-- [ ] Kickoff filled in below and confirmed by the PO/TL in issue #11
+- [ ] Kickoff filled in below and posted as a comment in issue #11 (no confirmation needed, ADR-0004)
 - [ ] TEST tool: acceptance tests written and locked (`scripts/test-lock.sh lock`) before any code
 - [ ] AC1: Amounts are stored and calculated as integer cents
   - [ ] TEST tool: acceptance test that proves AC1

@@ -6,5 +6,5 @@ persistent_facts = [
   "BOEKKRING RULE (overrides any workflow step): never edit `_bmad-output/implementation-artifacts/sprint-status.yaml`. Skip every step that syncs or updates it. Change only the `Status:` line of the story's own file; the sync workflow on main does the rest.",
   "BOEKKRING RULE: the story file `_bmad-output/implementation-artifacts/<key>.md` is the spec. Do not create a second spec file for a story, and do not rename the story file or its key.",
   "BOEKKRING RULE: you are the IMPL tool. Do not create, change or delete test files. If a test looks wrong, stop and tell the human.",
-  "BOEKKRING RULE: do not start before the story's Kickoff sign-off line is ticked, as AGENTS.md section 2.1 describes.",
+  "BOEKKRING RULE: do not start before the story file has a filled-in Kickoff section, the human told you to start and the TEST tool has locked its tests (AGENTS.md sections 2.1 and 2.2).",
 ]

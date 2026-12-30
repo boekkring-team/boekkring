@@ -15,7 +15,7 @@ As a team lead, I want a register of processing activities and signed data proce
 
 ## Tasks / Subtasks
 
-- [ ] Kickoff filled in below and confirmed by the PO/TL in issue #19
+- [ ] Kickoff filled in below and posted as a comment in issue #19 (no confirmation needed, ADR-0004)
 - [ ] TEST tool: acceptance tests written and locked (`scripts/test-lock.sh lock`) before any code
 - [ ] AC1: Register lists purposes, legal bases, retention per data type
   - [ ] TEST tool: acceptance test that proves AC1
