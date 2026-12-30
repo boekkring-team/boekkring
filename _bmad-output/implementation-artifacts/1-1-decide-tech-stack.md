@@ -1,6 +1,6 @@
 # Story 1.1: Decide the tech stack (ADR-0002)
 
-Status: review
+Status: done
 
 GitHub issue: #1 · Epic 1: Foundation and developer setup · Priority: M · Sprint: 0
 

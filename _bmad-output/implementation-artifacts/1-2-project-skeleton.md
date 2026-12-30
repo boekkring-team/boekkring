@@ -1,6 +1,6 @@
 # Story 1.2: Create the application skeleton
 
-Status: review
+Status: done
 
 GitHub issue: #2 · Epic 1: Foundation and developer setup · Priority: M · Sprint: 0
 
