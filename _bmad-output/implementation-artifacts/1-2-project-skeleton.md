@@ -12,6 +12,7 @@ As a developer, I want the app to start locally with one documented command, so 
 
 1. Given a fresh clone, When I run the install and run commands, Then a placeholder home page loads
 2. README lists the steps
+3. AGENTS.md section 5 lists the real install, run, lint, type-check and test commands, and they run (moved from story 1.1, see issue #1)
 
 ## Tasks / Subtasks
 
@@ -23,6 +24,9 @@ As a developer, I want the app to start locally with one documented command, so 
 - [ ] AC2: README lists the steps
   - [ ] TEST tool: acceptance test that proves AC2
   - [ ] IMPL tool: implementation until that test passes
+- [ ] AC3: AGENTS.md section 5 lists the real install, run, lint, type-check and test commands, and they run
+  - [ ] TEST tool: acceptance test that proves AC3
+  - [ ] IMPL tool: fill AGENTS.md §5 from the planned commands in ADR-0002
 - [ ] TEST tool: all tests run, evidence in `_bmad-output/test-evidence/1-2-project-skeleton/report.md`, then `scripts/verify-story.sh --tester <tool>`
 - [ ] Story `Status: review`, commit, push, PR with `Closes #2`
 
