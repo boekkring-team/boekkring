@@ -33,7 +33,7 @@ Story file: `_bmad-output/implementation-artifacts/<!-- e.g. 2-3-condition-gradi
 
 Evidence: `_bmad-output/test-evidence/<story-key>/report.md` · Result: PASS
 
-- [ ] Kickoff confirmed by the PO/TL in the story file
+- [ ] Kickoff filled in in the story file and posted in the issue; no open question left
 - [ ] Tests written by the TEST tool before implementation and locked; IMPL tool did not change them
 - [ ] TEST tool tested in its browser at xs/sm/md/lg/xl/xxl; screenshots attached below for UI changes
 - [ ] Every commit was made after `scripts/verify-story.sh` (no `--no-verify`)

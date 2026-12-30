@@ -8,7 +8,8 @@
 
 # * @boekkring-team/reviewers
 
-# Process files always need an owner's approval.
+# Process files need an owner's approval. All five developers are owners, so any teammate
+# except the author can approve (ADR-0004). Add new developers to the owners team too.
 /AGENTS.md          @boekkring-team/owners
 /CLAUDE.md          @boekkring-team/owners
 /CONTRIBUTING.md    @boekkring-team/owners

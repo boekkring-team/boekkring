@@ -15,7 +15,7 @@ As a developer, I want unit tests that run locally and in CI, so that the test t
 
 ## Tasks / Subtasks
 
-- [ ] Kickoff filled in below and confirmed by the PO/TL in issue #4
+- [ ] Kickoff filled in below and posted as a comment in issue #4 (no confirmation needed, ADR-0004)
 - [ ] TEST tool: acceptance tests written and locked (`scripts/test-lock.sh lock`) before any code
 - [ ] AC1: One sample unit test runs locally and in CI
   - [ ] TEST tool: acceptance test that proves AC1

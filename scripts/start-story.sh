@@ -7,7 +7,7 @@
 # 2. Pulls the latest main (fast-forward only).
 # 3. Shows everything merged into main since you last started a story,
 #    plus any change to the rules (AGENTS.md, ADRs, PRD, architecture).
-# 4. Checks the story file is ready (Status: ready-for-dev, kickoff confirmed).
+# 4. Checks the story file is ready (Status: ready-for-dev).
 # 5. Creates the branch story/<key> and installs the commit hooks.
 # 6. With the GitHub CLI: finds the story's issue, stops if someone else already has it,
 #    assigns it to you (your avatar appears on the board card) and remembers the issue
@@ -61,7 +61,7 @@ if [[ ! -f "$story" ]]; then
   exit 1
 fi
 if ! grep -qiE '^\**\s*status\**\s*:\**\s*(ready-for-dev|in-progress)' "$story"; then
-  echo "✗ Story is not ready-for-dev. It needs PO/TL sign-off first (Definition of Ready)." >&2
+  echo "✗ Story is not ready-for-dev. Ask the SM (Definition of Ready)." >&2
   exit 1
 fi
 
@@ -103,9 +103,8 @@ cat <<EOF
 Next (CONTRIBUTING.md › "Bir story'nin akışı"):
   1. Read the story, its epic, the PRD section, ADRs and the design screen it links.
   2. Fill the "Kickoff" section in $story; post your understanding and questions
-     as a comment on the GitHub issue. No code until the PO/TL replies there that it
-     is confirmed; then fill the Sign-off line with their @login, the date and the
-     link to their comment.
+     as a comment on the GitHub issue. You do not have to wait for a confirmation;
+     only hold back the part that an unanswered question decides.
   3. TEST tool: write the acceptance tests + browser test plan, then: scripts/test-lock.sh lock
   4. IMPL tool: write code until the tests pass. Never touch test files.
   5. TEST tool: run all tests, test in its browser like a user at all 6 viewports,

@@ -15,7 +15,7 @@ As a developer, I want versioned database migrations, so that schema changes are
 
 ## Tasks / Subtasks
 
-- [ ] Kickoff filled in below and confirmed by the PO/TL in issue #6
+- [ ] Kickoff filled in below and posted as a comment in issue #6 (no confirmation needed, ADR-0004)
 - [ ] TEST tool: acceptance tests written and locked (`scripts/test-lock.sh lock`) before any code
 - [ ] AC1: Migrations run on start-up in dev and in CI
   - [ ] TEST tool: acceptance test that proves AC1

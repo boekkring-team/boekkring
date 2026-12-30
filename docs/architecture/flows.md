@@ -191,9 +191,7 @@ flowchart LR
 flowchart TD
     R[Story ready-for-dev\nPO accepted] --> ST[start-story.sh: pull main, read changes, branch]
     ST --> KO[Kickoff in story file\nquestions in issue]
-    KO --> OK{PO/TL confirmed?}
-    OK -- no --> KO
-    OK -- yes --> TW[TEST tool: acceptance + browser tests, test plan\ntest-lock.sh lock]
+    KO --> TW[TEST tool: acceptance + browser tests, test plan\ntest-lock.sh lock]
     TW --> IM[KOD tool: code until tests pass\ncannot touch tests]
     IM --> TT[TEST tool: all tests + browser test at 6 viewports\nscreenshots + report.md]
     TT --> PASS{Result PASS?}
@@ -203,7 +201,7 @@ flowchart TD
     CM --> PRQ[Push + PR]
     PRQ --> CI{CI: re-run tests, trailers,\nevidence, kickoff}
     CI -- fail --> IM
-    CI -- pass --> RV{Human review}
+    CI -- pass --> RV{Review by one teammate,\nnot the author}
     RV -- changes --> IM
     RV -- approve --> MG[Squash merge → staging → sprint-status sync]
 ```

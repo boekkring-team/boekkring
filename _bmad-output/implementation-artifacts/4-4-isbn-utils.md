@@ -15,7 +15,7 @@ As a developer, I want ISBN-10/13 validation and 10→13 conversion, so that loo
 
 ## Tasks / Subtasks
 
-- [ ] Kickoff filled in below and confirmed by the PO/TL in issue #16
+- [ ] Kickoff filled in below and posted as a comment in issue #16 (no confirmation needed, ADR-0004)
 - [ ] TEST tool: acceptance tests written and locked (`scripts/test-lock.sh lock`) before any code
 - [ ] AC1: Check digits validated; hyphens and spaces ignored
   - [ ] TEST tool: acceptance test that proves AC1
