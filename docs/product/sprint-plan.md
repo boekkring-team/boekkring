@@ -1,15 +1,23 @@
 # Sprint plan (proposal)
 
 Assumptions: 5 developers, 2-week sprints, about 7 small stories per developer per sprint (~35 per sprint;
-sprint 0 is 27). A story's dependencies are always in an earlier sprint or earlier in the same sprint (max 3 in a chain).
-Re-plan at every sprint planning with BMAD `sprint-planning`; this is a starting order, not a promise.
+sprint 0 is 20). A story's dependencies are always in an earlier sprint or in the same sprint. Inside a sprint the
+tables are grouped by epic: follow the "Depends on" column, not the row order.
+
+Chains inside one sprint are at most 3 stories long, except in sprint 7 (4) and sprint 0 (5:
+1.1 → 1.2 → 1.3/1.4/1.5 → 1.15 → 2.1/4.4/5.5). No code story outside epic 1 can be committed before 1.15 fills
+`scripts/checks.env`, so 1.15 is in sprint 0.
+
+This is a starting order, not a promise. The team re-plans at every sprint planning by editing `backlog.csv`,
+`epics.md` and this file together in one `chore/` PR; `tests/process/test_sprint_plan.py` checks that they agree. BMAD
+`bmad-sprint-planning` only checks readiness and status; do not let it generate a plan (`docs/team/bmad-rehberi.md`).
 
 **MVP: 261 stories in 8 sprints ≈ 16 weeks.** After the MVP: 13 stories.
 
 | Sprint | Stories | Main themes |
 |---|---|---|
-| 0 | 19 | Foundation and developer setup (14); Legal and regulatory compliance (NL/EU) (2); Design system and app shell (1) |
-| 1 | 35 | Design system and app shell (12); Accounts and authentication (12); Catalog data and book lookup (7) |
+| 0 | 20 | Foundation and developer setup (15); Legal and regulatory compliance (NL/EU) (2); Design system and app shell (1) |
+| 1 | 34 | Design system and app shell (12); Accounts and authentication (12); Catalog data and book lookup (7) |
 | 2 | 35 | Seller onboarding (12); Listing and condition grading (8); Catalog data and book lookup (6) |
 | 3 | 35 | Discovery: home, lists and genres (12); Listing and condition grading (10); Seller onboarding (6) |
 | 4 | 35 | Book page and likes (10); Admin and compliance (9); Search (6) |
@@ -33,11 +41,12 @@ Re-plan at every sprint planning with BMAD `sprint-planning`; this is a starting
 | `1-11-file-storage` | Add file storage for images | — | 1.2 |
 | `1-13-money-utilities` | Money in integer cents with nl-NL formatting | — | 1.2 |
 | `1-14-i18n-setup` | Set up translations (nl-NL default, en) | — | 1.2 |
+| `1-15-verification-gate` | Configure the verify-before-commit gate | — | 1.3, 1.4, 1.5 |
 | `1-17-browser-test-tooling` | Browser testing for every AI tool | — | 1.2 |
 | `1-18-bmad-install-pin` | Install and pin BMAD with all team tools | — | — |
-| `2-1-design-tokens` | Implement the design tokens | StyleGuide | 1.2 |
-| `4-4-isbn-utils` | ISBN validation and conversion | — | 1.2 |
-| `5-5-kvk-btw-validators` | KVK and BTW id validators | Onboarding | 1.2 |
+| `2-1-design-tokens` | Implement the design tokens | StyleGuide | 1.2, 1.15 |
+| `4-4-isbn-utils` | ISBN validation and conversion | — | 1.2, 1.15 |
+| `5-5-kvk-btw-validators` | KVK and BTW id validators | Onboarding | 1.2, 1.15 |
 | `16-1-compliance-register` | Compliance register and legal review | — | — |
 | `16-15-gdpr-records-dpa` | GDPR processing register and processor agreements | — | 1.1 |
 
@@ -47,7 +56,6 @@ Re-plan at every sprint planning with BMAD `sprint-planning`; this is a starting
 |---|---|---|---|
 | `1-7-dev-seed-data` | Add a dev seed command with fake data | — | 1.6 |
 | `1-12-staging-deploy` | Deploy main to staging automatically | — | 1.3, 1.6 |
-| `1-15-verification-gate` | Configure the verify-before-commit gate | — | 1.3, 1.4, 1.5 |
 | `1-16-viewport-test-matrix` | Browser tests on a device matrix, incl. Safari (WebKit) | — | 1.5 |
 | `2-2-button-component` | Button component | StyleGuide | 2.1 |
 | `2-3-form-components` | Form field components | StyleGuide | 2.1 |

@@ -42,6 +42,7 @@ As a developer, I want colours, type, radius and spacing as shared tokens, so th
 
 ### Depends on
 - 1.2 — Create the application skeleton (`1-2-project-skeleton`, sprint 0)
+- 1.15 — Configure the verify-before-commit gate (`1-15-verification-gate`, sprint 0): without it `scripts/verify-story.sh` refuses this story's code
 
 ### Sources to read first
 - MVP brief: `docs/product/boekkring-mvp-brief.md` (brief section: —)
@@ -56,7 +57,7 @@ As a developer, I want colours, type, radius and spacing as shared tokens, so th
 - #42 Logo ve marka onayı (tasarımdaki renk ve yazı tipleri öneri) — needed by Sprint 0 — open
 
 ### Notes
-- Commands in `AGENTS.md` section 5 are TBD until story 1.1 is merged. Do not invent them; ask the TL.
+- Commands: `AGENTS.md` section 5 (filled in by story 1.2). Do not invent others; ask the TL.
 - Prepared from `epics.md` by the SM for sprint 0. The developer may refine tasks in the kickoff.
 
 ## Dev Agent Record
@@ -72,3 +73,4 @@ As a developer, I want colours, type, radius and spacing as shared tokens, so th
 ## Change Log
 
 - 2026-12-29: Story file created for sprint 0 (ready-for-dev).
+- 2026-12-30: Depends on 1.15 as well (verification gate).
