@@ -13,7 +13,7 @@ Bu rehber, projeye yeni katılan ve GitHub'ı az bilen birinin bile her adımı 
 | MVP sonrası story | 13 (etiket `phase-2`, sprinti yok) |
 | Epic | 17 |
 | Sprint | **8** (Sprint 0 … Sprint 7), her biri 2 hafta, toplam yaklaşık 16 hafta |
-| Sprint başına story | Sprint 0: 19 · Sprint 1–4: 35'er · Sprint 5: 34 · Sprint 6: 36 · Sprint 7: 32 |
+| Sprint başına story | Sprint 0: 20 · Sprint 1: 34 · Sprint 2–4: 35'er · Sprint 5: 34 · Sprint 6: 36 · Sprint 7: 32 |
 | Ekip | 5 developer: Mustafa Saritas, Mustafa Kiran, Abdulkadir, Ali, Yasin; ayrıca PO |
 | PO kararları | 57 madde (`docs/product/open-decisions.md`), 3'ü cevaplandı |
 
@@ -77,7 +77,7 @@ Bir şeyden emin değilsen önce ilgili dosyaya bak.
 | `docs/team/github-setup.md` | Organization, repo ayarları, ruleset, token | Owner |
 | `docs/team/ai-tools.md`, `browser-testing.md` | AI araçlarının kurulumu, tarayıcı testi | Herkes |
 | `docs/team/bmad-rehberi.md`, `roller-ve-gorevler.md` | BMAD komutları; PO, TL, SM, developer görevleri | Herkes |
-| `docs/product/sprint-plan.md`, `backlog.csv` | 274 story'nin 8 sprinte dağılımı | SM |
+| `docs/product/sprint-plan.md`, `backlog.csv` | 274 story: 261'i 8 sprinte dağıtılmış, 13'ü MVP sonrası | SM |
 | `docs/product/open-decisions.md` | PO'nun vermesi gereken kararlar | PO |
 | `docs/ux/`, `docs/architecture/`, `docs/adr/` | Tasarım kuralları, veri modeli, teknik kararlar | Herkes, TL |
 | `_bmad-output/planning-artifacts/epics.md` | Epic'ler ve story'ler | PO, SM |
@@ -219,7 +219,7 @@ DRY_RUN=1 scripts/create_issues.sh --sprint 0               # önce ne açılaca
 PROJECT="Boekkring" scripts/create_issues.sh --sprint 0     # aç ve board'a ekle
 ```
 
-Issue'lar sprint sırasıyla açılır. Repoda başka issue ya da PR yokken Sprint 0'ın 19 story'si #1–#19 olur. Sonraki sprintinkileri **o sprintin planlamasında** aç; erken açılan issue'lar planlama değiştikçe eskir.
+Issue'lar sprint sırasıyla açılır. Sprint 0'ın ilk 19 story'si #1–#19'dur; 1.15 bu sprinte sonradan alındığı için numarası #28. Sonraki sprintinkileri **o sprintin planlamasında** aç; erken açılan issue'lar planlama değiştikçe eskir.
 
 **Sprint alanını doldurmak:** *Backlog* görünümünde filtreye `label:sprint-0` yaz. İlk satırın Sprint hücresine *Sprint 0* seç, hücreyi kopyala (Cmd/Ctrl+C), diğer satırların Sprint hücrelerini Shift ile seç ve yapıştır (Cmd/Ctrl+V). Etiket "planlanan" sprinti, Sprint alanı "şu anki" sprinti gösterir; kart sonraki sprinte kayarsa yalnız Sprint alanı değişir.
 

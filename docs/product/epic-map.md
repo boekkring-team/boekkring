@@ -6,8 +6,8 @@ The full backlog now lives in BMAD's planning artifact:
 | File | What it is |
 |---|---|
 | `_bmad-output/planning-artifacts/epics.md` | Every epic and story with acceptance criteria, screen, brief IDs and dependencies |
-| `_bmad-output/implementation-artifacts/sprint-status.yaml` | BMAD status of every story (all `backlog` at start) |
-| `docs/product/sprint-plan.md` | Proposed order: sprint 0 + 9 sprints for the MVP (10 in total) |
+| `_bmad-output/implementation-artifacts/sprint-status.yaml` | BMAD status of every story (updated on `main` by `scripts/sync_sprint_status.py`) |
+| `docs/product/sprint-plan.md` | Proposed order: sprints 0–7 for the MVP (8 in total) |
 | `docs/product/backlog.csv` | Same stories as rows; `scripts/create_issues.sh` turns them into GitHub issues |
 
 Every requirement in the brief is covered; see `traceability.md` (76 requirements, checked
@@ -19,15 +19,15 @@ seller API, promoted listings, mobile app) are epic 17. Legal duties are epic 16
 
 A story is ready only if it fits in about **one day** and **one focused PR** (roughly
 ≤ 300 changed lines excluding tests). If the kickoff shows it is bigger, split it
-before coding: the PO/TL adds the new stories to `epics.md` and re-runs BMAD
-`sprint-planning`.
+before coding: the PO/TL adds the new stories to `epics.md`, `backlog.csv` and
+`sprint-plan.md` together. Do not regenerate the plan with BMAD: that renames story keys.
 
 ## When the architecture is decided
 
 Stories are written technology-neutral on purpose. After ADR-0002, the architect runs
-BMAD `create-epics-and-stories` (or edits `epics.md`) to add technical notes, then
-`sprint-planning` to refresh `sprint-status.yaml`. Keys stay the same, so issues and
-branches keep matching.
+BMAD `create-epics-and-stories` (or edits `epics.md`) to add technical notes. Keep
+every story key as it is, so issues and branches keep matching. `sprint-status.yaml` is
+updated by `scripts/sync_sprint_status.py` on `main`, not by BMAD.
 
 ## Change log: final UI/UX (1 December)
 
@@ -106,3 +106,9 @@ The team is **5 developers** (Mustafa Saritas, Mustafa Kiran, Abdulkadir, Ali, Y
 - Branches that fall behind `main` are updated with a **merge**, not a rebase: a rebase changes every commit's content, so `Verified-Tree` no longer matches and CI rejects the PR.
 - After merge, the sync workflow sets the story file from `review` to `done`; nobody pushes again after approval.
 - `scripts/create_issues.sh` creates every label it needs (epic-1 … epic-17, M/S/C, sprint-N, phase-2, bug, process, blocked, needs-po, ready), opens issues in sprint order and can add them to the Project (`PROJECT=...`).
+
+## Change log: verification gate moved to sprint 0 (30 December)
+
+- `scripts/verify-story.sh` refuses code of every story outside epic 1 while a command in `scripts/checks.env` is empty. Story 1.15 fills that file but was planned in sprint 1, after the first stories that need it. **1.15 is now in sprint 0**, and 2.1, 4.4 and 5.5 also depend on 1.15. Sprint 0 has 20 stories, sprint 1 has 34.
+- The criterion about the commands in `AGENTS.md` section 5 moved from 1.1 to 1.2 in `backlog.csv` and `epics.md` too (the story files changed in PR #26).
+- `tests/process/test_sprint_plan.py` checks that the backlog, epics, sprint plan and story files agree and that no story is planned before something it needs.
