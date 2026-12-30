@@ -1,0 +1,20 @@
+# Generated
+pnpm-lock.yaml
+next-env.d.ts
+.next/
+out/
+build/
+coverage/
+playwright-report/
+test-results/
+
+# Written by people, BMAD or the TEST tool: never reformat
+*.md
+.agents/
+.claude/
+.github/
+_bmad/
+_bmad-output/
+docs/
+scripts/
+tests/

@@ -23,6 +23,22 @@ same checklist.
 | Set up your AI tool | `docs/team/ai-tools.md` |
 | See why we decided something | `docs/adr/` |
 
+## Run locally
+
+You need:
+
+- Node.js 26 (active LTS, pinned in `.nvmrc`)
+- pnpm 12.31.0 (pinned in `package.json`). Install it once with `npm install -g pnpm@12.31.0`
+
+Then, in the repository folder:
+
+- **Install:** `pnpm install --frozen-lockfile`
+- **Run:** `pnpm dev`
+
+Open <http://localhost:3000/>: you see the placeholder home page. Stop the app with Ctrl+C.
+You need no database, `.env` file or secrets yet. The lint, type-check and test commands are
+in `AGENTS.md` section 5.
+
 ## Repository layout
 
 ```
@@ -41,6 +57,7 @@ docs/
   architecture/                flows, data model, algorithms, architecture draft (Architect input)
   team/                        BMAD guide, roles, GitHub setup, AI tools, browser testing, kickoff template
   adr/                         architecture decision records
+src/app/                       the Next.js app (placeholder home page)
 scripts/
   start-story.sh               pull main, show what changed, check readiness, create branch
   test-lock.sh                 TEST tool locks its tests; IMPL tool can't change them

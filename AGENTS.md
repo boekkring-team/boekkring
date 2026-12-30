@@ -120,16 +120,16 @@ These come from the MVP brief; tests should encode them.
 
 ## 5. Commands
 
-> TBD — filled in when ADR-0002 (tech stack) is accepted. Until then, ask.
+> Stack: ADR-0002. Setup (Node and pnpm versions): README, "Run locally".
 
 | Task | Command |
 |---|---|
-| Install | TBD |
-| Run locally | TBD |
-| Lint + format | TBD |
-| Type-check | TBD |
-| Unit tests | TBD |
-| E2E tests (all viewports) | TBD |
+| Install | `pnpm install --frozen-lockfile` |
+| Run locally | `pnpm dev` |
+| Lint + format | `pnpm lint && pnpm format:check` |
+| Type-check | `pnpm typecheck` |
+| Unit tests | `pnpm test` |
+| E2E tests (all viewports) | `pnpm test:e2e` |
 | Verify before commit | `scripts/verify-story.sh --tester <tool>` (reads `scripts/checks.env`) |
 
 ## 6. Conventions
