@@ -41,7 +41,7 @@ So that every AI tool and developer builds on the same choices.
 **Acceptance Criteria:**
 
 1. ADR-0002 is Accepted and merged
-2. AGENTS.md section 5 lists the real install, run, lint, type-check and test commands
+2. ~~AGENTS.md section 5 lists the real install, run, lint, type-check and test commands~~ Moved to story 1.2 (kickoff answer 2)
 3. Payment provider is Stripe Connect with embedded onboarding (PO 14 Dec)
 
 _Key: `1-1-decide-tech-stack` · Priority: M · Brief: — · Sprint: 0_
@@ -56,6 +56,7 @@ So that everyone runs the same thing.
 
 1. Given a fresh clone, When I run the install and run commands, Then a placeholder home page loads
 2. README lists the steps
+3. AGENTS.md section 5 lists the real install, run, lint, type-check and test commands, and they run (moved from story 1.1, see issue #1)
 
 _Key: `1-2-project-skeleton` · Priority: M · Depends on: 1.1 · Sprint: 0_
 
@@ -227,7 +228,7 @@ So that nothing untested can be committed.
 2. A commit without verification is refused locally and rejected in CI (Verified-Tree)
 3. CI build-test job runs the same commands
 
-_Key: `1-15-verification-gate` · Priority: M · Brief: ADR-0003 · Depends on: 1.3, 1.4, 1.5 · Sprint: 1_
+_Key: `1-15-verification-gate` · Priority: M · Brief: ADR-0003 · Depends on: 1.3, 1.4, 1.5 · Sprint: 0_
 
 ### Story 1.16: Browser tests on a device matrix, incl. Safari (WebKit)
 
@@ -288,7 +289,7 @@ So that screens match the canvas.
 4. Cream background #FBF6EF, sage buttons #4F7F66 (white text), deep green #3E6B55 for links and active states, orange accent #E8923A
 5. Pill buttons (radius 999), cards radius 18, fields radius 12
 
-_Key: `2-1-design-tokens` · Priority: M · Screen: StyleGuide · Depends on: 1.2 · Sprint: 0_
+_Key: `2-1-design-tokens` · Priority: M · Screen: StyleGuide · Depends on: 1.2, 1.15 · Sprint: 0_
 
 ### Story 2.2: Button component
 
@@ -730,7 +731,7 @@ So that lookups and duplicates use one format.
 1. Check digits validated; hyphens and spaces ignored
 2. Unit tests with valid and invalid examples
 
-_Key: `4-4-isbn-utils` · Priority: M · Brief: S-08 · Depends on: 1.2 · Sprint: 0_
+_Key: `4-4-isbn-utils` · Priority: M · Brief: S-08 · Depends on: 1.2, 1.15 · Sprint: 0_
 
 ### Story 4.5: ISBNdb client
 
@@ -931,7 +932,7 @@ So that errors are caught early.
 1. Clear error messages from the Onboarding board
 2. Unit tests for valid and invalid formats
 
-_Key: `5-5-kvk-btw-validators` · Priority: M · Screen: Onboarding · Brief: S-02 · Depends on: 1.2 · Sprint: 0_
+_Key: `5-5-kvk-btw-validators` · Priority: M · Screen: Onboarding · Brief: S-02 · Depends on: 1.2, 1.15 · Sprint: 0_
 
 ### Story 5.6: Step 2: business and contact details
 
