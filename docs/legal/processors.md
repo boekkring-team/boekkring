@@ -10,7 +10,7 @@ of each data processing agreement (DPA, GDPR Art. 28). What data we use and why 
 **No DPA is concluded yet.** It is not decided who may accept agreements for Boekkring, because the
 company structure is open (open decision 44). No provider may receive real personal data until its
 row says `concluded`. The open agreements will be tracked in a separate story that must be done
-before launch (answer to kickoff question 1, story 16.15).
+before launch (answer to kickoff question 1, story 16.15), proposed as story 16.21 (issue #69).
 
 ## Processor register
 
@@ -45,7 +45,7 @@ before launch (answer to kickoff question 1, story 16.15).
   `processing-register.md` has both.
 - Hetzner says that data stays in the EU, including support, when the product location is in the EU.
 - ADR-0002 plans a managed PostgreSQL for production but does not name its provider. If that is
-  another company than Hetzner, it is a new processor. Add it here first.
+  another company than Hetzner, it is a new processor. Add it here first, as a second `hosting` row.
 
 ### Sentry
 
