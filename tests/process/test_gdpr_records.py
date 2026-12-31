@@ -21,12 +21,14 @@ Exact document contract for IMPL (UTF-8 Markdown):
 * processors.md has exact headings # Processors and ## Processor register. Columns
   are Category | Provider | Role | Data | Location | DPA link | Status | Date |
   Owner. Categories payment, hosting, email, search, analytics, error tracking each
-  occur once. Status is concluded, not concluded, provider not chosen, or not
+  occur at least once; extra categories and multiple rows per category are allowed.
+  A category/provider pair may occur only once, comparing case-insensitively after
+  trimming and collapsing whitespace. Status is concluded, not concluded, provider not chosen, or not
   needed. Provider-not-chosen requires Provider exactly provider not chosen and
   Date/DPA link exactly —. Concluded requires a real calendar ISO date and a
   nonempty signer role in Owner, and a nonempty DPA link; never require a DPA to be concluded. Stripe and
   Hetzner can become concluded. Not-needed requires a reason in exactly the DPA
-  link cell (Data may be —). Search is not needed and its DPA link says covered by
+  link cell (Data may be —). Every search row is not needed and its DPA link says covered by
   hosting DPA. Other statuses may use — for Date.
 * dpia-screening.md has exact headings # DPIA screening, ## Article 35(3) cases,
   ## AP list, ## Conclusion. Article and AP tables have respectively Case | Answer
@@ -187,28 +189,34 @@ def validate_processors(text):
     cols = ["Category", "Provider", "Role", "Data", "Location", "DPA link", "Status", "Date", "Owner"]
     rows = find_table(text, cols, PROCESSORS)
     if not rows: raise AssertionError(f"{PROCESSORS}: processor table is empty")
-    required = {"payment", "hosting", "email", "search", "analytics", "error tracking"}; by = {}
+    required = {"payment", "hosting", "email", "search", "analytics", "error tracking"}
+    found = set(); pairs = set()
     for n, row in enumerate(rows, 1):
         category, provider, role, data, location, link, status, dt, owner = row
         for column, value in zip(cols, row):
             if column in {"DPA link", "Date"} and value == "\u2014": continue
             if column == "Data" and status == "not needed" and value == "\u2014": continue
             if not meaningful(value): raise AssertionError(f"{PROCESSORS}: row {n} has empty/placeholder {column}")
-        if category not in required: raise AssertionError(f"{PROCESSORS}: unexpected category {category!r} at row {n}")
-        if category in by: raise AssertionError(f"{PROCESSORS}: duplicate category {category!r}")
-        by[category] = row
+        normalized_category = " ".join(category.split()).casefold()
+        normalized_provider = " ".join(provider.split()).casefold()
+        pair = (normalized_category, normalized_provider)
+        if pair in pairs: raise AssertionError(f"{PROCESSORS}: duplicate category/provider pair {category!r} / {provider!r}")
+        pairs.add(pair)
+        found.add(normalized_category)
         if status not in STATUSES: raise AssertionError(f"{PROCESSORS}: invalid status {status!r} for {category}")
-        if status == "provider not chosen" and (provider != status or dt != "—" or link != "—"):
-            raise AssertionError(f"{PROCESSORS}: {category} provider-not-chosen row needs exact provider/status and — Date/DPA link")
+        if status == "provider not chosen" and (provider != status or dt != "\u2014" or link != "\u2014"):
+            raise AssertionError(f"{PROCESSORS}: {category} provider-not-chosen row needs exact provider/status and \u2014 Date/DPA link")
         if status == "concluded" and (not valid_date(dt) or not meaningful(owner)):
             raise AssertionError(f"{PROCESSORS}: concluded {category} needs a real ISO date and signer role in Owner")
         if status == "concluded" and not meaningful(link):
             raise AssertionError(f"{PROCESSORS}: concluded {category} needs a DPA link")
         if status == "not needed" and (not meaningful(link) or link == "\u2014"):
             raise AssertionError(f"{PROCESSORS}: not-needed {category} needs a reason in DPA link")
-    if set(by) != required: raise AssertionError(f"{PROCESSORS}: missing categories: {', '.join(sorted(required-set(by)))}")
-    if by["search"][6] != "not needed" or not re.search(r"(?i)hosting.*DPA|DPA.*hosting", by["search"][5]):
-        raise AssertionError(f"{PROCESSORS}: search must be not needed with hosting DPA reason in DPA link")
+    missing = required - found
+    if missing: raise AssertionError(f"{PROCESSORS}: missing categories: {', '.join(sorted(missing))}")
+    for n, row in enumerate(rows, 1):
+        if " ".join(row[0].split()).casefold() == "search" and (row[6] != "not needed" or not re.search(r"(?i)hosting.*DPA|DPA.*hosting", row[5])):
+            raise AssertionError(f"{PROCESSORS}: every search row must be not needed with hosting DPA reason in DPA link (row {n})")
 
 
 def validate_dpia(text):
@@ -280,22 +288,51 @@ class ParserContractTests(unittest.TestCase):
                 with self.assertRaisesRegex(AssertionError, message):
                     validate_register(sample, model)
 
-    def test_processor_validator_accepts_dpa_reason_in_link_and_rejects_bad_dates(self):
+    def test_processor_validator_allows_multiple_and_extra_categories_but_checks_every_row(self):
         cats = ["payment", "hosting", "email", "search", "analytics", "error tracking"]
         rows = []
+        dash = chr(0x2014)
         status_by = {"payment": "concluded", "hosting": "not concluded", "email": "provider not chosen", "search": "not needed", "analytics": "not concluded", "error tracking": "not concluded"}
         for c in cats:
-            status, provider, link, dt, data = status_by[c], c.title(), "—", "—", "Personal data"
+            status, provider, link, dt, data = status_by[c], c.title(), dash, dash, "Personal data"
             if status == "provider not chosen": provider = status
-            if c == "search": link, data = "Covered by hosting DPA", "—"
+            if c == "search": link, data = "Covered by hosting DPA", dash
             if status == "concluded": link, dt = "https://example.test/dpa", "2026-12-30"
             rows.append(f"| {c} | {provider} | Processor | {data} | EU | {link} | {status} | {dt} | Signatory |")
-        sample = "# Processors\n## Processor register\n| Category | Provider | Role | Data | Location | DPA link | Status | Date | Owner |\n|---|---|---|---|---|---|---|---|---|\n" + "\n".join(rows)
+        header = "# Processors\n## Processor register\n| Category | Provider | Role | Data | Location | DPA link | Status | Date | Owner |\n|---|---|---|---|---|---|---|---|---|\n"
+        sample = header + "\n".join(rows)
         validate_processors(sample)
+
+        hosting_extra = sample + f"\n| hosting | Managed PostgreSQL Co | Processor | Database data | Germany | {dash} | not concluded | {dash} | Open decision 44 |"
+        validate_processors(hosting_extra)
+        extra_category = sample + f"\n| backups | Backup Co | Processor | Backup data | EU | {dash} | not concluded | {dash} | Open decision 44 |"
+        validate_processors(extra_category)
+
+        duplicate_pair = sample + f"\n|  HOSTING  |  hosting  | Processor | Database data | Germany | {dash} | not concluded | {dash} | Open decision 44 |"
+        with self.assertRaisesRegex(AssertionError, "duplicate category/provider pair"):
+            validate_processors(duplicate_pair)
+
+        for missing in cats:
+            with self.subTest(missing_required_category=missing):
+                without = [row for row in rows if not row.startswith(f"| {missing} |")]
+                bad = header + "\n".join(without + [f"| backups | Backup Co | Processor | Backup data | EU | {dash} | not concluded | {dash} | Open decision 44 |"])
+                with self.assertRaisesRegex(AssertionError, f"missing categories:.*{re.escape(missing)}"):
+                    validate_processors(bad)
+
+        bad_extra = sample + f"\n| backups | Backup Co | Processor | Backup data | EU | {dash} | concluded | {dash} | Signatory |"
+        with self.assertRaisesRegex(AssertionError, "concluded backups needs a real ISO date"):
+            validate_processors(bad_extra)
+        bad_second = sample + f"\n| hosting | Managed PostgreSQL Co | Processor | Database data | Germany | {dash} | concluded | {dash} | Signatory |"
+        with self.assertRaisesRegex(AssertionError, "concluded hosting needs a real ISO date"):
+            validate_processors(bad_second)
+        bad_search_second = sample + f"\n| search | Search Co | Processor | Search data | EU | {dash} | not concluded | {dash} | Open decision 44 |"
+        with self.assertRaisesRegex(AssertionError, "every search row must be not needed"):
+            validate_processors(bad_search_second)
+
         defects = [
-            ("missing search reason", sample.replace("Covered by hosting DPA", "—"), "not-needed search needs a reason"),
+            ("missing search reason", sample.replace("Covered by hosting DPA", dash), "not-needed search needs a reason"),
             ("bad concluded date", sample.replace("2026-12-30", "2027-13-99"), "concluded payment needs a real ISO date"),
-            ("concluded row lacks link", sample.replace("https://example.test/dpa", "—"), "concluded payment needs a DPA link"),
+            ("concluded row lacks link", sample.replace("https://example.test/dpa", dash), "concluded payment needs a DPA link"),
         ]
         for label, bad, message in defects:
             with self.subTest(defect=label):

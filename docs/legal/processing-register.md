@@ -45,7 +45,7 @@ are listed in `processors.md`.
 | Order handling data | Deliver and support an order: delivery name and address, carrier, tracking code, status timeline | Buyers, sellers who are sole traders | Art. 6(1)(b) GDPR | The seller of the order, Boekkring staff, hosting provider, email provider | 2 years from completion, cancellation or refund of the order; proposed, lawyer to confirm |
 | Tax records | Keep the financial administration: order amounts, payments, invoices, commission, refunds, ledger, payouts (Algemene wet inzake rijksbelastingen, Art. 52) | Buyers, sellers who are sole traders | Art. 6(1)(c) GDPR | Belastingdienst on request, payment provider, buyer and seller for their own order, Boekkring staff, hosting provider | 7 years from the end of the financial year |
 | Messages and attachments | Let buyers and sellers talk before and after an order. Staff read an order thread only while a problem or report is open, and each read is logged | Buyers, sellers, shop team members | Art. 6(1)(b) GDPR | The other party in the thread, Boekkring staff (limited), hosting provider, email provider (notification) | 1 year from the last message in the thread or completion of the linked order, whichever is later; proposed, lawyer to confirm |
-| Message screening results | Hold messages with phone numbers, email addresses, IBANs or payment links for review (open decision 57). Legitimate interest: protecting users from scams and payment outside the platform | Buyers, sellers, shop team members | Art. 6(1)(f) GDPR | Boekkring staff who review held messages, hosting provider | 90 days from the decision on the held message; proposed, lawyer to confirm |
+| Contact detail screening results | Check messages and listing descriptions for phone numbers, email addresses, IBANs and payment links, and hold or block them (story 12.13, key `12-13-contact-detail-filter`; story 6.14; open decision 57). Legitimate interest: protecting users from scams and payment outside the platform | Buyers, sellers, shop team members | Art. 6(1)(f) GDPR | Boekkring staff who review held text, hosting provider | 90 days from the decision on the held text; proposed, lawyer to confirm |
 | Problem reports and disputes | Handle a reported problem and decide on a refund | Buyers, sellers who are sole traders, staff who decided | Art. 6(1)(b) GDPR | The other party, Boekkring staff, hosting provider, email provider | 2 years from the decision or solution; proposed, lawyer to confirm |
 | Dispute photos | Show the condition of a received book | Buyers | Art. 6(1)(b) GDPR | The other party, Boekkring staff, hosting provider | 6 months from the decision or solution; proposed, lawyer to confirm |
 | Illegal content reports and appeals | Receive reports, decide, and send reasons (Digital Services Act Art. 16 and 17) | People who report, sellers and users concerned | Art. 6(1)(c) GDPR | Boekkring staff, the parties concerned (decision and reasons), hosting provider, email provider | 1 year from the final decision; proposed, lawyer to confirm |
@@ -84,7 +84,7 @@ that still leads to an account is not enough.
 | Order handling data | Delete name, address and tracking code. Keep the amounts as tax records | Late complaints about a delivered book |
 | Tax records | Delete or anonymise | Legal duty. The basic administration must be kept 7 years |
 | Messages and attachments | Delete | Covers the 30-day problem window and late questions |
-| Message screening results | Delete the hold reason. The message follows its own period | Time for an appeal, and for checking whether the filter works well |
+| Contact detail screening results | Delete the hold reason and any held text that was not published or sent. A sent message or published description follows its own period | Time for an appeal, and for checking whether the filter works well |
 | Problem reports and disputes | Delete the text, keep refund amounts as tax records | Late objections to a decision |
 | Dispute photos | Delete | Photos can show a home or a person, so they go sooner than the report |
 | Illegal content reports and appeals | Delete or anonymise | Time for appeals and authority questions |
@@ -160,7 +160,7 @@ through a shop. A shop can be a sole trader, so shop data counts as personal dat
 | order_events | personal | Order handling data |
 | invoices | personal | Tax records |
 | message_threads | personal | Messages and attachments |
-| messages | personal | Messages and attachments; Message screening results |
+| messages | personal | Messages and attachments; Contact detail screening results |
 | disputes | personal | Problem reports and disputes |
 | dispute_photos | personal | Dispute photos |
 | refunds | personal | Tax records |
@@ -204,14 +204,26 @@ For the lawyer or accountant (story 16.1):
 
 Gaps between the sources, for the team:
 
-1. `audit_log` is append-only and the app user has no delete rights, but this register sets an end
-   date. Story 16.16 needs a separate database role or a log split by period.
+1. Some tables are append-only, but this register sets an end date for their data. Story 16.16 needs a
+   way to delete old rows that the app user does not have, for example a separate database role or
+   tables split by period. It concerns:
+   - `audit_log`: append-only, and the app user has no update or delete rights.
+   - `declarations`: append-only, as proof for disputes.
+   - `contact_access_log`: the data model keeps it with the audit log, so probably the same rules apply.
+   - `ledger_entries`: append-only, and a shop's balance is the sum of its entries. Deleting entries after
+     7 years would change the balance and break the append-only rule of story 13.1, so the team must
+     first decide how old entries can go, for example by anonymising them or with an opening balance.
 2. The data model has no table for sessions, for illegal content reports and appeals, or for the
    time of marketing consent (needed by story 16.19).
 3. Story 5.7 speaks of an encrypted IBAN, and the data model conventions mention `iban_enc`. The
    `shops` table says that no IBAN is stored. This register follows the `shops` table.
-4. No source sets a limit for accounts that nobody uses any more. Without one they stay forever.
-5. Personal recommendations from likes (story 7.17) are planned for phase 2 and are not in this
+4. The sources differ on listing descriptions. Story 6.14 (AC3) blocks phone numbers,
+   email addresses and links in a description, with a message to the seller.
+   Story 12.13 (key `12-13-contact-detail-filter`) applies its filter to them, and that filter holds text
+   for staff review. The data model has a hold reason for `messages` but not for `listings`, so `listings`
+   is not linked to the screening results above. If held descriptions are stored, add the link.
+5. No source sets a limit for accounts that nobody uses any more. Without one they stay forever.
+6. Personal recommendations from likes (story 7.17) are planned for phase 2 and are not in this
    register yet. Add them before that story starts.
 
 ## Sources checked on 2026-12-30

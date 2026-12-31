@@ -38,7 +38,7 @@ The titles are the exact Dutch titles of the AP list.
 | Flexibel cameratoezicht | no | No cameras |
 | Controle werknemers | no | Close call. All admin actions and views of contact details are logged by name. The purpose is accountability, not measuring staff, and the team is small. Staff must be told about the logs. Using them to judge performance would change this answer |
 | Locatiegegevens | no | Boekkring stores delivery addresses and tracking codes, but does not follow where people are |
-| Communicatiegegevens | yes | Every message between buyers and sellers will be checked automatically for phone numbers, email addresses, IBANs and payment links, and can be held for staff review (story 12.13, key `12-13-contact-detail-filter`, open decision 57). That is systematic monitoring of communication. The exception for network security does not seem to fit, because the goal is to prevent scams and payment outside the platform |
+| Communicatiegegevens | yes | Every message between buyers and sellers will be checked automatically for phone numbers, email addresses, IBANs and payment links, and can be held for staff review (story 12.13, key `12-13-contact-detail-filter`, open decision 57). That is systematic monitoring of communication. The exception for network security does not seem to fit, because the goal is to prevent scams and payment outside the platform. The same filter also checks listing descriptions (story 6.14). Those are public texts of sellers, not private communication, so they weigh less and would probably not lead to this answer on their own |
 | Internet of things | no | No connected devices |
 | Profilering | no | Close call. At launch the Recommended list is picked by staff, and likes are only counted. In phase 2, story 7.17 will recommend books based on a user's likes. That is a simple use of interests, but it needs a new screening first |
 | Observatie en beïnvloeding van gedrag | no | No behavioural advertising. Page views are counted per listing per day without storing who looked. Analytics must work without personal data (story 15.9). Phase 2 recommendations need a new screening |
@@ -46,7 +46,7 @@ The titles are the exact Dutch titles of the AP list.
 
 ## Conclusion
 
-Conclusion: A full DPIA is needed before the message filter (story 12.13, key 12-13-contact-detail-filter) goes live, because automatic checks of all buyer and seller messages probably fall under the AP type Communicatiegegevens.
+Conclusion: A full DPIA is needed before the message filter (story 12.13, key 12-13-contact-detail-filter) goes live, because automatic checks of all buyer and seller messages probably fall under the AP type Communicatiegegevens. The same filter also checks listing descriptions; that is less sensitive, because the text is meant to be public, but the DPIA should cover it too.
 Date: 2026-12-30
 Review triggers: any new or changed feature that scores, ranks, tracks or recommends to people; story 7.17 (recommendations from likes); a change to the message filter or its review; choice of the email or analytics provider; a new processor or data outside the EU; start of selling in Belgium; strong growth in sellers or buyers; a data breach; a change of the AP list or the law; at the latest one year after the date above.
 
@@ -58,8 +58,8 @@ How sure we are:
 - **The rest of the platform** does not seem to need a DPIA at launch. Several answers are close calls.
   We advise to cover the seller financial data, the TIN that may be a BSN, the staff logs and the
   hints in likes and orders in the same DPIA. That costs little extra.
-- **No story exists yet for the DPIA itself.** The PO and team lead must add one, to be finished
-  before the message filter (story 12.13, key `12-13-contact-detail-filter`) goes live.
+- **Story 16.22 is proposed for the DPIA itself** (issue #70). It must be finished before the message
+  filter (story 12.13, key `12-13-contact-detail-filter`) goes live. The PO still has to approve it.
 
 Public reviews were also considered. They can affect a sole trader's reputation, but only buyers with a
 completed order can write one, people write them and not an algorithm, and rule-breaking reviews can be
