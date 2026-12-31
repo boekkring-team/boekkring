@@ -3,7 +3,7 @@
 # Do not edit on feature branches: scripts/sync_sprint_status.py updates it on main.
 
 generated: 2026-12-15
-last_updated: 2026-12-30T20:30:28Z
+last_updated: 2026-12-31T10:16:31Z
 project: boekkring
 project_key: BOEKKRING
 tracking_system: file-system
@@ -301,7 +301,7 @@ development_status:
   16-12-trader-self-certification: backlog
   16-13-product-safety-process: backlog
   16-14-vat-scheme-invoices: backlog
-  16-15-gdpr-records-dpa: ready-for-dev
+  16-15-gdpr-records-dpa: done
   16-16-retention-jobs: backlog
   16-17-breach-procedure: backlog
   16-18-accessibility-statement: backlog

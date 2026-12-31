@@ -1,6 +1,6 @@
 # Story 16.15: GDPR processing register and processor agreements
 
-Status: review
+Status: done
 
 GitHub issue: #19 · Epic 16: Legal and regulatory compliance (NL/EU) · Priority: M · Sprint: 0
 
